@@ -1,5 +1,5 @@
 name: Run SQL
-# Runs the SQL files in supabase/sql on the R-Style database (no copy-paste needed).
+# Runs supabase/sql/quota.sql on the database through a temporary function (no copy-paste needed).
 on:
   push:
     branches: [main]
@@ -12,12 +12,17 @@ jobs:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-      - name: Run quota.sql
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Deploy temporary setup function
+        run: supabase functions deploy setup --project-ref gnctjjexhzeavxnpbckm --no-verify-jwt --use-api --yes
+      - name: Run it
         run: |
-          jq -Rs '{query: .}' supabase/sql/quota.sql > body.json
-          code=$(curl -s -o res.json -w "%{http_code}" -X POST \
-            "https://api.supabase.com/v1/projects/gnctjjexhzeavxnpbckm/database/query" \
-            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
-            --data @body.json)
+          sleep 5
+          code=$(curl -s -o res.json -w "%{http_code}" -X POST https://gnctjjexhzeavxnpbckm.supabase.co/functions/v1/setup)
           echo "HTTP $code"; cat res.json; echo
-          test "$code" -ge 200 -a "$code" -lt 300
+          test "$code" = 200
+      - name: Remove temporary function
+        if: always()
+        run: supabase functions delete setup --project-ref gnctjjexhzeavxnpbckm || true
