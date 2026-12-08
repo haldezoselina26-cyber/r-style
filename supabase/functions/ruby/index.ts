@@ -18,9 +18,17 @@ Deno.serve(async (req) => {
     const { messages, image, json, imageOut, stream, warm } = await req.json();
     if (warm) return out({ ok: true });
     /* check the user at the same time as Ruby thinks (faster) */
-    const who = fetch(`${Deno.env.get("SUPABASE_URL")}/auth/v1/user`, {
-      headers: { Authorization: req.headers.get("Authorization") ?? "", apikey: req.headers.get("apikey") ?? "" },
-    }).then((r) => r.ok).catch(() => false);
+    const authH = { Authorization: req.headers.get("Authorization") ?? "", apikey: req.headers.get("apikey") ?? "" };
+    const who = fetch(`${Deno.env.get("SUPABASE_URL")}/auth/v1/user`, { headers: authH }).then((r) => r.ok).catch(() => false);
+    /* daily limit: free = 4 Ruby questions, 2 images, 30 small helpers (+ a global cap for all free users) */
+    const kind = imageOut ? "img" : json ? "aux" : "chat";
+    const q = await fetch(`${Deno.env.get("SUPABASE_URL")}/rest/v1/rpc/ai_take`, {
+      method: "POST", headers: { ...authH, "Content-Type": "application/json" }, body: JSON.stringify({ p_kind: kind }),
+    }).then(async (r) => (r.ok ? await r.json() : null)).catch(() => null);
+    if (q && q.ok === false) {
+      if (q.reason === "not_signed_in") return out({ error: "Not signed in" });
+      return out({ error: "daily_limit", quota: true, kind, reason: q.reason, limit: q.limit, status: 402 });
+    }
     const contents = (Array.isArray(messages) ? messages : []).slice(-12).map((m: any) => ({
       role: m.role === "assistant" ? "model" : "user",
       parts: [{ text: String(m.content ?? "").slice(0, 6000) }],
