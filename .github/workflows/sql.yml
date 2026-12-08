@@ -1,28 +1,21 @@
 name: Run SQL
-# Runs supabase/sql/quota.sql on the database through a temporary function (no copy-paste needed).
 on:
   push:
     branches: [main]
-    paths: ["supabase/sql/**", ".github/workflows/sql.yml"]
+    paths: ["supabase/sql/**"]
   workflow_dispatch:
 jobs:
-  sql:
+  run:
     runs-on: ubuntu-latest
-    env:
-      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
-        with:
-          version: latest
-      - name: Deploy temporary setup function
-        run: supabase functions deploy setup --project-ref gnctjjexhzeavxnpbckm --no-verify-jwt --use-api --yes
-      - name: Run it
+      - name: Run quota.sql
+        env:
+          TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
-          sleep 5
-          code=$(curl -s -o res.json -w "%{http_code}" -X POST https://gnctjjexhzeavxnpbckm.supabase.co/functions/v1/setup)
+          body=$(jq -Rs '{query: .}' supabase/sql/quota.sql)
+          code=$(curl -s -o res.json -w "%{http_code}" -X POST \
+            -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+            "https://api.supabase.com/v1/projects/gnctjjexhzeavxnpbckm/database/query" -d "$body")
           echo "HTTP $code"; cat res.json; echo
-          test "$code" = 200
-      - name: Remove temporary function
-        if: always()
-        run: supabase functions delete setup --project-ref gnctjjexhzeavxnpbckm --yes || true
+          test "$code" -lt 300
