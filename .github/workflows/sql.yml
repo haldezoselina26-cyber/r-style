@@ -25,4 +25,4 @@ jobs:
           test "$code" = 200
       - name: Remove temporary function
         if: always()
-        run: supabase functions delete setup --project-ref gnctjjexhzeavxnpbckm || true
+        run: supabase functions delete setup --project-ref gnctjjexhzeavxnpbckm --yes || true
