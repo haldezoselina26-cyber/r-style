@@ -2,7 +2,7 @@
 /* ====================== v10: real server (Supabase) — only on the real website ====================== */
 const SB_URL='https://gnctjjexhzeavxnpbckm.supabase.co',SB_KEY='sb_publishable_kQ6kHtZNjnyFpjonIuwABg_IYeH4qQW';
 let SB=null,ME_ID=null,SBchan=null;
-const REAL=/github\.io$/.test(location.hostname)||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const REAL=!window.RED_DEMO&&(/github\.io$/.test(location.hostname)||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()));
 (function(){const T={
  'Sending…':['Envoi…','שולח…','جارٍ الإرسال…'],
  'Check your mailbox (and spam). The code can take 1 minute.':['Regarde tes mails (et les spams). Le code peut prendre 1 minute.','תבדוק את המייל (וגם בספאם). הקוד יכול לקחת דקה.','تحقق من بريدك (والرسائل غير المرغوبة). قد يستغرق الرمز دقيقة.'],
@@ -1597,6 +1597,6 @@ const _ov54=openVip;openVip=function(from){
 (function(){if(!window.RED_PREVIEW)return;
  try{Object.defineProperty(S,'vip',{get:()=>false,set:()=>{},enumerable:true,configurable:true});S.paid=false;S.trialEnd=0;}catch(_){}
  try{applyTheme();}catch(_){}
- const b=document.createElement('a');b.href='?red=0';b.textContent='👀 RED · '+({he:'תצוגה כמו משתמשת חינם · יציאה',fr:'Aperçu version gratuite · Quitter'}[S.lang]||'Free version preview · Exit');
+ const b=document.createElement('a');b.href='?red=0';b.textContent='👀 RED · '+({he:'יציאה',fr:'Quitter'}[S.lang]||'Exit')+' ✕';
  b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 4px);z-index:99999;background:#E11D2E;color:#fff;font:700 12px Inter,system-ui;padding:5px 12px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:.92';
  document.body.appendChild(b);})();
