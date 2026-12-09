@@ -504,8 +504,9 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-adgo]'))openVip
 /* ====================== RUBY: short answers, bigger text, modest styles ====================== */
 const RUBY9=RUBY.replace('Keep answers under 110 words, max 1 emoji.',`Write every answer so it is easy to read on a phone, always in this layout:
 line 1: one short sentence (max 12 words).
-then 2 to 4 short lines, each starting with "• " and ONE fitting emoji, the clothing item in **bold**, e.g. "• 👕 **White tee**, tucked in".
-last line: one short tip starting with "💡".
+then 2 to 4 short lines, each starting with "• ", the clothing item in **bold**, e.g. "• **White tee**, tucked in".
+last line: one short tip starting with "→ ".
+NEVER use emoji.
 Put each line on its own line. No paragraphs, no headings, no other markdown, under 70 words in total.
 If the message is just small talk (hi, thanks), answer in one short friendly sentence only.`)+` You know modest dress codes (Jewish tzniut, Muslim hijab, Christian, Sikh, Hindu and others) and respect them; never guess or mention someone's religion.`;
 const _userCtx=userCtx;

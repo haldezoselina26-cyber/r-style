@@ -1622,8 +1622,8 @@ const _ov54=openVip;openVip=function(from){
 /* ====================== v57: Ruby's answers neatly laid out (bullet lines, bold items, tip) ====================== */
 md=function(s){let h=esc(String(s||'')).replace(/\r/g,'');
   h=h.replace(/^#+\s*/gm,'').replace(/^\s*[-*•]\s+/gm,'• ').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n{3,}/g,'\n\n');
-  return h.split('\n').map(l=>/^• /.test(l)?`<span class="rb57">${l.slice(2)}</span>`:/^💡/.test(l)?`<span class="rt57">${l}</span>`:l).join('\n').replace(/(<\/span>)\n(?=<span class="r[bt]57")/g,'$1');};
-(function(){const c=document.createElement('style');c.textContent=`.rb57{display:block;padding:5px 0 5px 2px;border-top:1px solid rgba(127,127,127,.15)}.rb57:first-of-type{margin-top:6px}
+  return h.split('\n').map(l=>/^• /.test(l)?`<span class="rb57">${l.slice(2)}</span>`:/^(💡|→)/.test(l)?`<span class="rt57">${l.replace(/^(💡|→)\s*/,'')}</span>`:l).join('\n').replace(/(<\/span>)\n(?=<span class="r[bt]57")/g,'$1');};
+(function(){const c=document.createElement('style');c.textContent=`.rb57{display:block;padding:5px 0 5px 2px;border-top:1px solid rgba(127,127,127,.15)}.rb57::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-inline-end:8px;vertical-align:2px}body.gold .rb57::before{background:#D4AF37}.rb57:first-of-type{margin-top:6px}
 .rt57{display:block;margin-top:8px;padding:8px 10px;border-radius:12px;background:rgba(225,29,46,.08);font-size:.94em}body.gold .rt57{background:rgba(212,175,55,.12)}`;document.head.appendChild(c);})();
 
 /* ====================== v58: Ruby's looks shown as a fashion collage (like a Pinterest board) made from the user's own clothes photos ====================== */
@@ -1744,3 +1744,50 @@ const _rw62=renderWardrobe;renderWardrobe=function(){_rw62.apply(this,arguments)
 
 /* ====================== v63: new tutorial videos — one for Red, one for Gold ====================== */
 {const _pg63=playGuide;playGuide=function(src,onEnd){if(/^promo\/tutorial\.mp4/.test(String(src)))src='promo/tutorial-'+(S.vip?'gold':'red')+'.mp4?v=1';return _pg63.call(this,src,onEnd);};}
+
+/* ====================== v64: a clean app — no emoji anywhere in the interface, no avatar, video player with hold-to-speed-up and clean arrows ====================== */
+(function(){
+const SVG={heart:'<svg viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-2px"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2 0 3.6 1.1 4.3 2.6.7-1.5 2.3-2.6 4.3-2.6 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>',
+ crown:'<svg viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-2px"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/></svg>',
+ sound:'<svg viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>'};
+const MAP=[[/❤️|❤|♥️/g,'heart'],[/👑/g,'crown'],[/🔊|🔈/g,'sound']];
+const RX=/\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*️?/gu;
+const SKIP='#room,.mmw,.emoGrid,#feed p,input,textarea,[contenteditable],script,style,.keepEmoji';
+function clean(node){
+  if(node.nodeType!==3||!node.nodeValue)return;const v=node.nodeValue;if(!/\p{Extended_Pictographic}/u.test(v))return;
+  const par=node.parentElement;if(!par||par.closest(SKIP))return;
+  let has=null;for(const [r,k] of MAP){r.lastIndex=0;if(r.test(v)){has=k;break;}}
+  if(has){const html=v.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]).replace(MAP.find(m=>m[1]===has)[0],SVG[has]).replace(RX,'').replace(/^\s+/,'');
+    const sp=document.createElement('span');sp.className='emx';sp.innerHTML=html;node.replaceWith(sp);return;}
+  const nv=v.replace(RX,'').replace(/\s{2,}/g,' ').replace(/^\s+(?=\S)/,'');if(nv!==v)node.nodeValue=nv;}
+function walk(root){if(root.nodeType===3){clean(root);return;}if(root.nodeType!==1||root.closest&&root.closest(SKIP))return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const list=[];let n;while(n=w.nextNode())list.push(n);list.forEach(clean);
+  if(root.querySelectorAll)root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(e=>{['placeholder','title','aria-label'].forEach(a=>{const x=e.getAttribute(a);if(x&&/\p{Extended_Pictographic}/u.test(x))e.setAttribute(a,x.replace(RX,'').trim());});});
+  /* avatar leftovers */
+  if(root.querySelectorAll)root.querySelectorAll('[data-pav],[data-sav],#meAvatar,#avShareChip').forEach(e=>e.remove());}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')clean(m.target);else m.addedNodes.forEach(walk);}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+walk(document.body);
+/* toasts and native alerts too */
+try{const _t=toast;toast=function(m){return _t.call(this,String(m).replace(RX,'').trim());};}catch(_){}
+/* Gold page: no avatar line */
+const AV=['Full 3D avatar: all rooms, hairstyles, makeup and moves','Full 3D avatar'];
+function noAv(){const L=$('#vipList');if(L)[...L.children].forEach(li=>{if(AV.some(k=>li.textContent.trim()===t(k)))li.remove();});}
+{const _al=applyLang;applyLang=function(){const r=_al.apply(this,arguments);noAv();return r;};}noAv();
+{const _ov=openVip;openVip=function(){const r=_ov.apply(this,arguments);noAv();return r;};}
+try{const _op=openPerks;openPerks=function(){const r=_op.apply(this,arguments);const names=AV.concat(AV.map(t));$$('#sheet *').forEach(e=>{if(e.isConnected&&e.children.length===0&&names.includes(e.textContent.trim())){const row=e.closest('button,li,.row');if(row)row.remove();}});return r;};}catch(_){}
+/* video player: clean arrow icons + hold anywhere to play 2x */
+const css=document.createElement('style');css.textContent=`#guideV .gskip button svg{width:18px;height:18px;vertical-align:-4px}
+#guideV .fast64{position:absolute;top:calc(env(safe-area-inset-top) + 64px);left:50%;transform:translateX(-50%);display:none;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font:700 14px Inter,system-ui;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:3}
+#guideV .fast64.on{display:flex}#guideV .fast64 svg{width:18px;height:18px}`;document.head.appendChild(css);
+const BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg>',FWD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7l5 5-5 5M6 7l5 5-5 5"/></svg>';
+const _pg=playGuide;playGuide=function(){const w=_pg.apply(this,arguments);try{
+  w.querySelectorAll('[data-gs]').forEach(b=>{b.innerHTML=+b.dataset.gs<0?BACK+' 10':'10 '+FWD;});
+  const v=w.querySelector('video');const f=document.createElement('div');f.className='fast64';f.innerHTML=FWD+' 2x';w.appendChild(f);
+  let tm=null,fast=false;const start=e=>{if(e.target.closest('button'))return;tm=setTimeout(()=>{fast=true;v.playbackRate=2;f.classList.add('on');},280);};
+  const stop=e=>{clearTimeout(tm);if(fast){fast=false;v.playbackRate=1;f.classList.remove('on');if(e){e.preventDefault();e.stopPropagation();}}};
+  v.addEventListener('pointerdown',start);v.addEventListener('pointerup',()=>{v._wasFast=fast;});['pointerup','pointercancel','pointerleave'].forEach(x=>v.addEventListener(x,stop));
+  v.addEventListener('click',e=>{if(v._wasFast){e.preventDefault();e.stopImmediatePropagation();v._wasFast=false;}},true);
+  v.addEventListener('contextmenu',e=>e.preventDefault());v.style.webkitTouchCallout='none';v.style.userSelect='none';
+ }catch(_){}return w;};
+})();
+(function(){const T={'Black & gold app, white & gold mode':['Appli noir et or, mode blanc et or','אפליקציה בשחור וזהב, ומצב לבן-זהב','تطبيق بالأسود والذهبي، ووضع أبيض وذهبي']};['fr','he','ar'].forEach((c,i)=>{if(window.I18N&&window.I18N[c])for(const k in T)window.I18N[c][k]=T[k][i];});try{applyLang();}catch(_){}})();
