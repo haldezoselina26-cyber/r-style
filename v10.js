@@ -1652,3 +1652,38 @@ scan(document);
  watchAds=function(){const feed=$('#feed');if(!feed)return;feed.classList.remove('locked');
    feed.querySelectorAll('.adShort .adSkip').forEach(sk=>{sk.innerHTML=`<span>${t('Sponsored · swipe to skip')}</span>`;sk.classList.add('done');});};
  try{const f=$('#feed');if(f)f.classList.remove('locked');}catch(_){}})();
+
+/* ====================== v60: Red gets its own glamour look (option 1) + the home background takes the color of the outfit ====================== */
+(function(){
+const R='body:not(.gold):not(.dark)';
+const css=document.createElement('style');css.textContent=`
+${R} #home{background:radial-gradient(130% 55% at 85% 0%,rgba(var(--tint,255,77,94),.38),transparent 70%),radial-gradient(90% 45% at 0% 100%,rgba(var(--tint,255,77,94),.12),transparent 70%),linear-gradient(180deg,#fff,#fff7f8);transition:background .6s}
+${R} #home .hbtn.crownBtn{background:linear-gradient(135deg,#FF4D5E,#B3121F)!important;color:#fff!important;box-shadow:0 6px 16px rgba(225,29,46,.35);border:0!important}
+${R} #home .scoreCard{background:rgba(255,255,255,.78)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(225,29,46,.14)!important;box-shadow:0 8px 22px rgba(225,29,46,.10)!important;border-radius:20px!important}
+${R} #home .scoreCard .ring2 circle:first-child{stroke:#f6d4d8}
+${R} #home .scoreCard .ring2 #scoreArc{stroke:url(#rg60)}
+${R} #outfits .ocard{background:#fff!important;border:1px solid rgba(var(--tint,225,29,46),.18)!important;box-shadow:0 14px 34px rgba(var(--tint,179,18,31),.16)!important;transition:box-shadow .6s,border-color .6s}
+${R} #outfits .acts .wear,${R} #outfits .btn.primary{background:linear-gradient(110deg,#FF4D5E,#B3121F)!important;color:#fff!important;box-shadow:0 8px 18px rgba(225,29,46,.32);border:0}
+${R} #outfits .acts button:not(.wear):not(.done){background:#fdeef0!important;color:#B3121F!important}
+${R} .planStrip button{background:#fff!important;border:1px solid #f3d6da!important}
+${R} .planStrip button.on,${R} .planStrip button.sel{background:linear-gradient(110deg,#FF4D5E,#B3121F)!important;color:#fff!important;border-color:transparent!important}
+${R} #nav{background:rgba(255,255,255,.88)!important;border:1px solid rgba(225,29,46,.12)!important;box-shadow:0 10px 28px rgba(179,18,31,.16)!important}
+${R} #nav button.on{background:linear-gradient(135deg,#FF4D5E,#B3121F)!important;color:#fff!important;opacity:1}
+${R} #nav button.on svg{color:#fff}`;document.head.appendChild(css);
+/* score ring fill */
+function ring(){const sv=$('#home .scoreCard .ring2 svg');if(sv&&!sv.querySelector('#rg60'))sv.insertAdjacentHTML('afterbegin','<defs><linearGradient id="rg60" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4D5E"/><stop offset="1" stop-color="#B3121F"/></linearGradient></defs>');}
+/* outfit color -> background */
+function hex2rgb(h){const m=String(h||'').match(/^#?([0-9a-f]{6}|[0-9a-f]{3})$/i);if(!m)return null;let x=m[1];if(x.length===3)x=x.split('').map(c=>c+c).join('');return [0,2,4].map(i=>parseInt(x.slice(i,i+2),16));}
+function sat(rgb){const mx=Math.max(...rgb)/255,mn=Math.min(...rgb)/255,l=(mx+mn)/2;if(mx===mn)return 0;const d=mx-mn;return l>.5?d/(2-mx-mn):d/(mx+mn);}
+function cardColor(card){const names=[...card.querySelectorAll('.ogrid small')].map(s=>s.textContent.trim());
+  const its=names.map(n=>{try{return allItems().find(i=>String(i.name).trim()===n);}catch(_){return null;}}).filter(Boolean);
+  const order=['Dress','Top','Outerwear','Bottom','Accessory','Shoes'];its.sort((a,b)=>order.indexOf(a.cat)-order.indexOf(b.cat));
+  for(const it of its){const c=hex2rgb(it.color);if(c&&sat(c)>.22)return c;}return null;}
+function visibleCard(){const box=$('#outfits');if(!box)return null;const cs=[...box.querySelectorAll('.ocard')];if(!cs.length)return null;const r=box.getBoundingClientRect(),mid=r.left+r.width/2;
+  let best=null,bd=1e9;cs.forEach(c=>{const b=c.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-mid);if(d<bd){bd=d;best=c;}});return best;}
+function tint(){const h=$('#home');if(!h)return;ring();const c=visibleCard();const rgb=c&&cardColor(c);
+  if(rgb)h.style.setProperty('--tint',rgb.join(','));else h.style.removeProperty('--tint');}
+let tm=null;const later=()=>{clearTimeout(tm);tm=setTimeout(tint,120);};
+document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='outfits')later();},true);
+new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+later();})();
