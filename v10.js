@@ -1595,6 +1595,7 @@ const _ov54=openVip;openVip=function(from){
 
 /* ====================== v56: RED PREVIEW (?red=1) — the creator can look at the free version without losing Gold ====================== */
 (function(){if(!window.RED_PREVIEW)return;
+ if(window.RED_DEMO){const k='Ruby works when the app is opened in Claude.',v=['Demo: Ruby works only when you are signed in.','Démo : Ruby marche seulement quand tu es connectée.','דמו: רובי עובדת רק כשמחוברים לחשבון.','عرض تجريبي: روبي تعمل فقط عند تسجيل الدخول.'];window.I18N.en=window.I18N.en||{};['en','fr','he','ar'].forEach((c,i)=>{if(window.I18N[c])window.I18N[c][k]=v[i];});}
  try{Object.defineProperty(S,'vip',{get:()=>false,set:()=>{},enumerable:true,configurable:true});S.paid=false;S.trialEnd=0;}catch(_){}
  try{applyTheme();}catch(_){}
  const b=document.createElement('a');b.href='?red=0';b.textContent='👀 RED · '+({he:'יציאה',fr:'Quitter'}[S.lang]||'Exit')+' ✕';
