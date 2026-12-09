@@ -1,5 +1,5 @@
 name: Run SQL
-# Runs supabase/sql/quota.sql on the database through a temporary function (no copy-paste needed).
+# Runs supabase/sql/quota.sql + referral.sql on the database through a temporary function (no copy-paste needed).
 on:
   push:
     branches: [main]

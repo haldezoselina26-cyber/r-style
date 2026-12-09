@@ -1525,3 +1525,45 @@ const check=()=>{if(!el.classList.contains('wait'))play();};
 new MutationObserver(check).observe(el,{attributes:true,attributeFilter:['class']});
 setTimeout(check,0);
 })();
+
+/* ====================== v54: invite a friend — +5 Ruby questions, only when the friend really creates an account ====================== */
+(function(){
+const SITE54='https://haldezoselina26-cyber.github.io/r-style/';
+const T={'Invite a friend':['Invite une amie','הזמיני חברה','ادعي صديقة'],
+ 'Each friend who joins R-Style = 5 bonus Ruby questions for you':['Chaque amie qui s\'inscrit sur R-Style = 5 questions bonus à Ruby pour toi','על כל חברה שנרשמת, את מקבלת 5 שאלות בונוס לרובי','كل صديقة تنضم إلى R-Style = 5 أسئلة إضافية لروبي لك'],
+ 'Share my link':['Partager mon lien','שתפי את הקישור שלי','شاركي رابطي'],
+ '{n} friends joined':['{n} amies inscrites','{n} חברות נרשמו','انضمت {n} صديقات'],
+ '{b} bonus questions':['{b} questions bonus','{b} שאלות בונוס','{b} أسئلة إضافية'],
+ 'Link copied':['Lien copié','הקישור הועתק','تم نسخ الرابط'],
+ 'Join me on R-Style ✨ your closet + an AI stylist':['Rejoins-moi sur R-Style ✨ ton armoire + une styliste IA','בואי ל-R-Style ✨ הארון שלך + סטייליסטית AI','انضمي إلي في R-Style ✨ خزانتك + منسقة أزياء بالذكاء الاصطناعي']};
+['fr','he','ar'].forEach((c,i)=>{if(window.I18N&&window.I18N[c])for(const k in T)window.I18N[c][k]=T[k][i];});
+/* 1. remember who invited me (?ref=username) */
+try{const r=new URLSearchParams(location.search).get('ref');if(r&&/^[\w.\-]{2,32}$/.test(r))localStorage.setItem('rs_ref',r);}catch(_){}
+/* 2. bonus questions from the server */
+S.rubyBonusBase=S.rubyBonusBase||0;
+async function loadBonus(){if(!(typeof REAL!=='undefined'&&REAL&&SB&&ME_ID))return null;try{const {data}=await SB.rpc('my_referrals');if(data){const n=(S.rubyDay&&S.rubyDay.d===today())?S.rubyDay.n:0;S.rubyBonusBase=(data.bonus||0)+Math.max(0,n-RUBY_FREE51);S.refFriends=data.friends||0;S.refBonus=data.bonus||0;save();}return data;}catch(_){return null;}}
+rubyLeft=function(){if(S.vip)return Infinity;if(S.rubyDay.d!==today()){S.rubyDay={d:today(),n:0};S.rubyBonusBase=S.refBonus||0;}return Math.max(0,RUBY_FREE51+(S.rubyBonusBase||0)-S.rubyDay.n);};
+{const _ae54=aiErr;aiErr=function(e){if(e&&e.code==='daily_limit')loadBonus();return _ae54.apply(this,arguments);};}
+/* 3. after the new friend's account is made, tell the server who invited her */
+{const _al54=afterLogin;afterLogin=async function(){const r=await _al54.apply(this,arguments);
+  try{const ref=localStorage.getItem('rs_ref');if(ref&&SB&&ME_ID&&ref.toLowerCase()!==String((S.profile||{}).username||'').toLowerCase()){await SB.rpc('claim_referral',{p_username:ref});localStorage.removeItem('rs_ref');}}catch(_){}
+  loadBonus();return r;};}
+/* 4. the "Invite a friend" card on my profile */
+const css=document.createElement('style');css.textContent=`.inv54{margin:14px 0;border-radius:20px;padding:16px;background:linear-gradient(135deg,rgba(225,29,46,.12),rgba(245,183,0,.12));border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.inv54 b{font-size:17px}.inv54 small{color:var(--muted);font-size:13px;line-height:1.4}.inv54 .row{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.inv54 .row span{background:var(--card);border-radius:999px;padding:5px 10px}
+.inv54 button{border:0;border-radius:14px;padding:12px;font:inherit;font-weight:800;background:var(--accent);color:#fff;cursor:pointer}
+body.gold .inv54{background:linear-gradient(135deg,rgba(212,175,55,.16),rgba(212,175,55,.05));border-color:rgba(212,175,55,.35)}body.gold .inv54 button{background:linear-gradient(110deg,#b8892b,#f7dc8a,#c9982f);color:#1a1405}`;document.head.appendChild(css);
+function myLink(){const u=String((S.profile||{}).username||'').replace(/^@/,'');return SITE54+(u?'?ref='+encodeURIComponent(u):'');}
+async function share54(){const url=myLink(),text=t('Join me on R-Style ✨ your closet + an AI stylist');
+  try{if(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Share){await Capacitor.Plugins.Share.share({title:'R-Style',text,url});return;}}catch(_){}
+  try{if(navigator.share){await navigator.share({title:'R-Style',text,url});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(text+' '+url);toast('✓ '+t('Link copied'));}catch(_){prompt('',url);}}
+function card(){const f=S.refFriends||0,b=S.refBonus||0;
+  return `<div class="inv54"><b>🎁 ${t('Invite a friend')}</b><small>${t('Each friend who joins R-Style = 5 bonus Ruby questions for you')}</small>
+  <div class="row"><span>👭 ${t('{n} friends joined',{n:f})}</span><span>✨ ${t('{b} bonus questions',{b})}</span></div><button id="inv54btn">${t('Share my link')}</button></div>`;}
+const _rm54=renderMe;renderMe=function(){_rm54.apply(this,arguments);const body=$('#meBody');if(!body||body.querySelector('.inv54')||!((S.profile||{}).username))return;
+  const at=body.querySelector('.meStats');at?at.insertAdjacentHTML('afterend',card()):body.insertAdjacentHTML('afterbegin',card());
+  const bt=$('#inv54btn');if(bt)bt.onclick=share54;
+  loadBonus().then(d=>{const c=body.querySelector('.inv54');if(d&&c){c.outerHTML=card();const b2=$('#inv54btn');if(b2)b2.onclick=share54;}});};
+})();
