@@ -1645,3 +1645,10 @@ function scan(root){(root.querySelectorAll?root:document).querySelectorAll('.ogr
 new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n);});}).observe(document.body,{childList:true,subtree:true});
 scan(document);
 })();
+
+/* ====================== v59: Shorts ads never block — just scroll past them (like TikTok / Instagram) ====================== */
+(function(){const T={'Sponsored · swipe to skip':['Sponsorisé · glisse pour passer','ממומן · גללי כדי לדלג','إعلان · اسحبي للتخطي']};
+ ['fr','he','ar'].forEach((c,i)=>{if(window.I18N&&window.I18N[c])for(const k in T)window.I18N[c][k]=T[k][i];});
+ watchAds=function(){const feed=$('#feed');if(!feed)return;feed.classList.remove('locked');
+   feed.querySelectorAll('.adShort .adSkip').forEach(sk=>{sk.innerHTML=`<span>${t('Sponsored · swipe to skip')}</span>`;sk.classList.add('done');});};
+ try{const f=$('#feed');if(f)f.classList.remove('locked');}catch(_){}})();
