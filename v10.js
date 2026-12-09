@@ -1608,3 +1608,40 @@ md=function(s){let h=esc(String(s||'')).replace(/\r/g,'');
   return h.split('\n').map(l=>/^• /.test(l)?`<span class="rb57">${l.slice(2)}</span>`:/^💡/.test(l)?`<span class="rt57">${l}</span>`:l).join('\n').replace(/(<\/span>)\n(?=<span class="r[bt]57")/g,'$1');};
 (function(){const c=document.createElement('style');c.textContent=`.rb57{display:block;padding:5px 0 5px 2px;border-top:1px solid rgba(127,127,127,.15)}.rb57:first-of-type{margin-top:6px}
 .rt57{display:block;margin-top:8px;padding:8px 10px;border-radius:12px;background:rgba(225,29,46,.08);font-size:.94em}body.gold .rt57{background:rgba(212,175,55,.12)}`;document.head.appendChild(c);})();
+
+/* ====================== v58: Ruby's looks shown as a fashion collage (like a Pinterest board) made from the user's own clothes photos ====================== */
+(function(){
+const css=document.createElement('style');css.textContent=`
+.ogrid.col58{display:block!important;position:relative;background:#fff;border-radius:18px;overflow:hidden;min-height:260px;aspect-ratio:4/5;max-height:62vh;margin-inline:auto;width:100%}
+.ogrid.col58>.c58{position:absolute;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;border-radius:0!important;transition:transform .2s;mix-blend-mode:multiply}
+.ogrid.col58>.c58.noimg{border-radius:18px!important;display:grid;place-items:center;filter:none;mix-blend-mode:normal;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.ogrid.col58>.c58.noimg svg{width:38%;height:38%;color:rgba(0,0,0,.3)}
+.ogrid.col58>.c58 small{display:none}
+.ogrid.col58 .lbl58{position:absolute;left:10px;bottom:8px;font:700 10px Inter,system-ui;color:#999;letter-spacing:.5px}`;document.head.appendChild(css);
+/* where each kind of piece goes on the board: [left%, top%, width%, height%] */
+const SLOTS={
+  Dress:[[2,3,56,70]],
+  Top:[[2,2,56,38]],
+  Outerwear:[[2,2,56,38],[60,3,38,30]],
+  Bottom:[[6,38,50,60]],
+  Accessory:[[60,3,38,24],[62,29,34,24],[60,52,36,16]],
+  Shoes:[[58,70,40,26],[6,78,30,20]]};
+function byName(n){n=String(n||'').trim();if(!n)return null;try{return allItems().find(i=>String(i.name).trim()===n)||null;}catch(_){return null;}}
+function collage(g){if(g.classList.contains('col58'))return;const tiles=[...g.children].filter(d=>d.tagName==='DIV');if(!tiles.length)return;
+  const used={};const placed=[];
+  tiles.forEach(d=>{const name=(d.querySelector('small')||{}).textContent;const it=byName(name);let cat=it?it.cat:'Accessory';
+    if(cat==='Top'&&tiles.some(x=>{const o=byName((x.querySelector('small')||{}).textContent);return o&&o.cat==='Dress';}))cat='Outerwear';
+    if(cat==='Bottom'&&used.Dress)cat='Accessory';
+    const list=SLOTS[cat]||SLOTS.Accessory;let k=used[cat]||0;let slot=list[k];
+    if(!slot){const a=SLOTS.Accessory,ka=used.Accessory||0;slot=a[ka]||[60,40,30,20];used.Accessory=ka+1;}else used[cat]=k+1;
+    if(cat==='Dress')used.Dress=1;
+    placed.push([d,slot,!!(it&&it.img)]);});
+  /* no shoes or accessory? let the main pieces use the whole width */
+  const right=placed.filter(p=>p[1][0]>=56).length;
+  g.classList.add('col58');g.style.gridTemplateColumns='';g.style.height='';
+  placed.forEach(([d,s,img])=>{let [l,tp,w,h]=s;if(!right&&l<56){l=10;w=80;}
+    d.classList.add('c58');if(!img)d.classList.add('noimg');d.style.left=l+'%';d.style.top=tp+'%';d.style.width=w+'%';d.style.height=h+'%';});}
+function scan(root){(root.querySelectorAll?root:document).querySelectorAll('.ogrid:not(.col58)').forEach(collage);if(root.classList&&root.classList.contains('ogrid'))collage(root);}
+new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n);});}).observe(document.body,{childList:true,subtree:true});
+scan(document);
+})();
