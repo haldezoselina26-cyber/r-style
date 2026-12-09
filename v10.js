@@ -1462,3 +1462,29 @@ const RUBY_FREE51=4;
 rubyLeft=function(){if(S.vip)return Infinity;if(S.rubyDay.d!==today())S.rubyDay={d:today(),n:0};return Math.max(0,RUBY_FREE51-S.rubyDay.n);};
 {const _ae51=aiErr;aiErr=function(e){if(e&&e.code==='daily_limit'){if(S.rubyDay){S.rubyDay.d=today();S.rubyDay.n=RUBY_FREE51+1;}setTimeout(()=>{try{openVip('ruby');}catch(_){}},900);return t('You used your free Ruby questions for today. Come back tomorrow, or go Gold for unlimited Ruby.');}return _ae51.apply(this,arguments);};}
 (function(){const k='You used your free Ruby questions for today. Come back tomorrow, or go Gold for unlimited Ruby.';const v=['Tu as utilisé tes questions gratuites à Ruby pour aujourd\'hui. Reviens demain, ou passe à Gold pour Ruby illimitée.','השתמשת היום בכל השאלות החינמיות לרובי. אפשר לחזור מחר, או לעבור ל-Gold בשביל רובי בלי הגבלה.','استخدمت أسئلتك المجانية لروبي اليوم. عودي غدًا أو اشتركي في Gold لروبي بلا حدود.'];['fr','he','ar'].forEach((c,i)=>{if(window.I18N&&window.I18N[c])window.I18N[c][k]=v[i];});})();
+
+/* ====================== v52: wardrobe = the category cubes (no avatar) + clothes sorted by color ====================== */
+(function(){
+const T={'Sorted by color':['Rangé par couleur','מסודר לפי צבע','مرتبة حسب اللون'],'w_Dress':['Robes','שמלות','فساتين']};
+['fr','he','ar'].forEach((c,i)=>{if(window.I18N&&window.I18N[c])for(const k in T)window.I18N[c][k]=T[k][i];});
+try{if(window.W_EN)window.W_EN.w_Dress='Dresses';if(typeof W_CHIPS!=='undefined'&&!W_CHIPS.includes('Dress'))W_CHIPS.splice(3,0,'Dress');}catch(_){}
+function hsl(hex){let m=String(hex||'').match(/^#?([0-9a-f]{6}|[0-9a-f]{3})$/i);if(!m)return{h:0,s:0,l:.5};let x=m[1];if(x.length===3)x=x.split('').map(c=>c+c).join('');
+  const r=parseInt(x.slice(0,2),16)/255,g=parseInt(x.slice(2,4),16)/255,b=parseInt(x.slice(4,6),16)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;
+  if(mx===mn)return{h:0,s:0,l};const d=mx-mn,s=l>.5?d/(2-mx-mn):d/(mx+mn);let h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;return{h:h*60,s,l};}
+function ckey(it){const c=hsl(it&&it.color);return c.s<.18||c.l>.93||c.l<.08?[0,1-c.l,0]:[1,c.h,c.l];}
+function byColor(a,b){const x=ckey(a),y=ckey(b);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]-y[i];return 0;}
+const css=document.createElement('style');css.textContent=`#wardrobe .segTabs,[data-wt="avatar"],[data-pav],[data-sav],#avShareChip{display:none!important}
+.csort52{display:block;color:var(--muted);font-size:12.5px;margin:-4px 0 10px}`;document.head.appendChild(css);
+try{if(wTab==='avatar')wTab='items';$$('[data-wt]').forEach(x=>x.classList.toggle('on',x.dataset.wt===wTab));}catch(_){}
+openAvTab=function(){wTab='items';wCat='All';$$('[data-wt]').forEach(x=>x.classList.toggle('on',x.dataset.wt==='items'));if(current==='wardrobe')renderWardrobe();else show('wardrobe');};
+const _rw52=renderWardrobe;
+renderWardrobe=function(){
+  if(wTab==='avatar'){wTab='items';$$('[data-wt]').forEach(x=>x.classList.toggle('on',x.dataset.wt==='items'));}
+  _rw52.apply(this,arguments);
+  if(wTab!=='items'||wCat==='All')return;
+  const g=$('#wBody .wgrid');if(!g)return;
+  const els=[...g.querySelectorAll('[data-item]')];if(els.length<2)return;
+  els.sort((a,b)=>byColor(findItem(a.dataset.item),findItem(b.dataset.item))).forEach(n=>g.appendChild(n));
+  if(!$('#wBody .csort52')){const h=document.createElement('small');h.className='csort52';h.textContent='🎨 '+t('Sorted by color');g.before(h);}
+};
+})();
