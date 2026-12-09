@@ -1181,7 +1181,7 @@ function playGuide(src,onEnd){const old=$('#guideV');if(old)old.remove();const w
   const done=()=>{try{v.pause();}catch(_){}onEnd&&onEnd(w);};w.querySelector('.gx').onclick=done;v.onended=done;
   v.muted=false;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{v.muted=true;v.play().catch(()=>{});const s=document.createElement('button');s.className='gs';s.textContent='🔊 '+t('Tap for sound');s.onclick=()=>{v.muted=false;s.remove();};w.appendChild(s);});
   v.onclick=()=>{if(v.muted){v.muted=false;w.querySelector('.gs')?.remove();}};return w;}
-function playIntro(){S.introSeen=true;save();playGuide('promo/intro.mp4',w=>{const e=document.createElement('div');e.className='gend';
+function playIntro(){S.introSeen=true;save();playGuide('promo/intro.mp4?v=2',w=>{const e=document.createElement('div');e.className='gend';
   e.innerHTML=`<h3>${t('Did you understand everything?')}</h3><button class="n">✅ ${t('Yes, let\'s go!')}</button><button class="y">🎬 ${t('Show me in detail')}</button>`;w.appendChild(e);w.querySelector('.gx')?.remove();w.querySelector('.gskip')?.remove();w.querySelector('.gs')?.remove();
   e.querySelector('.n').onclick=()=>w.remove();e.querySelector('.y').onclick=()=>{w.remove();playGuide('promo/tutorial.mp4',w2=>w2.remove());};});}
 {const _sh41=show;show=function(id){const r=_sh41.apply(this,arguments);
