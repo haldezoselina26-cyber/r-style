@@ -1720,3 +1720,24 @@ function attach(){const w=$('#guideV');if(!w||w.querySelector('.sub61'))return;c
   v.addEventListener('timeupdate',upd);(function loop(){if(!w.isConnected)return;upd();requestAnimationFrame(loop);})();}
 const _pi61=playIntro;playIntro=function(){const r=_pi61.apply(this,arguments);attach();return r;};
 })();
+
+/* ====================== v62: wardrobe cubes show ONE clean category picture (same for everyone), not the user's own clothes ====================== */
+(function(){
+const ICO={
+ Top:'<path d="M36 14q14 8 28 0l20 10q4 2 3 6l-5 12q-2 3-6 2l-6-2v40q0 6-6 6H36q-6 0-6-6V42l-6 2q-4 1-6-2l-5-12q-1-4 3-6z" fill="url(#cg62)"/><path d="M38 16q12 8 24 0" class="ln"/>',
+ Pants:'<path d="M30 8h40q4 0 4 4l4 76q0 4-4 4H60q-4 0-4-4L50 38l-6 50q0 4-4 4H26q-4 0-4-4l4-76q0-4 4-4z" fill="url(#cg62)"/><path d="M28 16h44M50 16v20" class="ln"/>',
+ Dress:'<path d="M40 8q2 8 10 8t10-8l3 18q-2 6-6 8l18 46q2 6-4 8H29q-6-2-4-8l18-46q-4-2-6-8z" fill="url(#cg62)"/><path d="M38 34q12 4 24 0" class="ln"/>',
+ Skirt:'<path d="M30 22q20-6 40 0l14 56q1 6-5 7-29 6-58 0-6-1-5-7z" fill="url(#cg62)"/><path d="M30 30q20-6 40 0M44 34l-4 46M56 34l4 46" class="ln"/>',
+ Outerwear:'<path d="M34 10l16 6 16-6 18 8q5 3 5 9l2 50q0 4-4 4h-7l-1-30v38q0 4-4 4H25q-4 0-4-4V51l-1 30h-7q-4 0-4-4l2-50q0-6 5-9z" fill="url(#cg62)"/><path d="M34 10l16 6-6 26M66 10l-16 6 6 26M50 16v74" class="ln"/>',
+ Shoes:'<path d="M8 66q0-24 14-28 6 8 20 10 20 2 36 10 14 6 14 14v6q0 4-4 4H12q-4 0-4-4z" fill="url(#cg62)"/><path d="M8 74h84" stroke="#fff" stroke-opacity=".9" stroke-width="4"/><path d="M28 46l5 5M35 44l5 5" class="ln"/>',
+ Accessory:'<path d="M32 40q0-20 18-20t18 20" stroke="var(--c2)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M18 40h64q5 0 4 6l-6 34q-1 6-7 6H27q-6 0-7-6l-6-34q-1-6 4-6z" fill="url(#cg62)"/><path d="M24 52q26 8 52 0" class="ln"/><circle cx="50" cy="56" r="3" fill="#fff" fill-opacity=".85"/>'};
+const css=document.createElement('style');css.textContent=`
+.wcube .ico62{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:30px;background:linear-gradient(160deg,#fff,#fff2f3)}
+body.gold .wcube .ico62,body.dark .wcube .ico62{background:linear-gradient(160deg,#1d1912,#120f0a)}
+.wcube .ico62 svg{width:58%;height:58%;filter:drop-shadow(0 8px 14px rgba(225,29,46,.22));--c1:#FF5A6A;--c2:#C0142A}
+body.gold .wcube .ico62 svg{--c1:#FFE9A8;--c2:#B8892B;filter:drop-shadow(0 8px 14px rgba(212,175,55,.25))}
+.wcube .ico62 .ln{stroke:#fff;stroke-opacity:.55;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}`;document.head.appendChild(css);
+const svg=c=>`<svg viewBox="0 0 100 100"><defs><linearGradient id="cg62" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient></defs>${ICO[c]||ICO.Top}</svg>`;
+const _rw62=renderWardrobe;renderWardrobe=function(){_rw62.apply(this,arguments);
+  $$('#wBody .wcube[data-wc]').forEach(b=>{const c=b.dataset.wc;b.querySelectorAll('.mos,.empty').forEach(x=>x.remove());if(!b.querySelector('.ico62'))b.insertAdjacentHTML('afterbegin',`<div class="ico62">${svg(c)}</div>`);});};
+})();
