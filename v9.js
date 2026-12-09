@@ -1048,7 +1048,7 @@ const _renderSnap109=renderSnap;renderSnap=function(){_renderSnap109();const s=$
 
 /* v11.0 opening intro (like a movie studio logo): original R-Style animation + original sound, every time the app opens */
 (function(){if(/[?&]nointro/.test(location.search))return;
- const GOLD=(()=>{try{const x=JSON.parse(localStorage.getItem('rstyle_v3')||'{}');return !!(x.vip||(x.bdayVip&&x.bdayVip===new Date().toISOString().slice(0,10)));}catch(_){return false}})();
+ const GOLD=(()=>{try{const x=JSON.parse(localStorage.getItem('rstyle_v3')||'{}');return !!(x.vip||x.creator||x.paid||(x.bdayVip&&x.bdayVip===new Date().toISOString().slice(0,10)));}catch(_){return false}})();
  const css=document.createElement('style');css.textContent=`
 #rsIntro{position:fixed;inset:0;z-index:100000;background:#000;display:grid;place-items:center;overflow:hidden;cursor:pointer;transition:opacity .45s}
 #rsIntro.out{opacity:0;pointer-events:none}

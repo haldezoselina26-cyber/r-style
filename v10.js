@@ -1491,6 +1491,7 @@ renderWardrobe=function(){
 
 /* ====================== v53: new opening animation — clothes burst out of the R-Style square together, then BOOM ====================== */
 (function(){const el=document.getElementById('rsIntro');if(!el)return;
+try{if(!el.classList.contains('gold')&&(S.vip||S.creator||S.paid)&&!window.RED_PREVIEW)el.classList.add('gold');}catch(_){}
 const GOLD=el.classList.contains('gold');
 const css=document.createElement('style');css.textContent=`
 #rsIntro.v53{background:${GOLD?'#0B0A08':'#fff'}}
