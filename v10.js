@@ -1495,7 +1495,7 @@ const GOLD=el.classList.contains('gold');
 const css=document.createElement('style');css.textContent=`
 #rsIntro.v53{background:${GOLD?'#0B0A08':'#fff'}}
 #rsIntro.v53 .beam,#rsIntro.v53 .flash,#rsIntro.v53 .wrap,#rsIntro.v53 .tagline,#rsIntro.v53 .gl{display:none!important}
-#rsIntro.v53 .tap{color:${GOLD?'#F3D27A':'#1a1a1a'}}
+#rsIntro.v53 .tap{display:none!important}
 #rsIntro .st53{position:absolute;inset:0;pointer-events:none}
 #rsIntro .lg53{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:28px;background:${GOLD?'linear-gradient(135deg,#FFE9A8,#D4AF37 55%,#9C7A1E)':'linear-gradient(135deg,#FF4D5E,#B3121F)'};display:grid;place-items:center;z-index:3;box-shadow:0 0 50px ${GOLD?'rgba(212,175,55,.55)':'rgba(225,29,46,.55)'};transform:scale(.82)}
 #rsIntro .lg53 b{color:${GOLD?'#2a1f08':'#fff'};font:900 76px/1 Inter,Arial,sans-serif;transform:translateX(-4px)}
@@ -1513,17 +1513,25 @@ const logo=st.querySelector('.lg53'),name=st.querySelector('.nm53');
 const EMO=['👕','👗','👖','👠','👜','🧥','👟','👒'];
 let started=false;
 function play(){if(started)return;started=true;
-  logo.animate([{transform:'scale(.2)',opacity:0},{transform:'scale(.9)',opacity:1,offset:.7},{transform:'scale(.82)',opacity:1}],{duration:600,fill:'forwards',easing:'cubic-bezier(.2,.8,.2,1)'});
-  const t=650,W=Math.min(innerWidth,innerHeight),R0=Math.max(92,W*.24);
+  const K=1.65;/* slower */
+  logo.animate([{transform:'scale(.2)',opacity:0},{transform:'scale(.9)',opacity:1,offset:.7},{transform:'scale(.82)',opacity:1}],{duration:350,fill:'forwards',easing:'cubic-bezier(.2,.8,.2,1)'});
+  const t=370,W=Math.min(innerWidth,innerHeight),R0=Math.max(92,W*.24);
   EMO.forEach((ch,j)=>{const e=document.createElement('div');e.className='em53';e.textContent=ch;st.appendChild(e);const a=(j/8)*Math.PI*2,R=R0+(j%2)*30,x=Math.cos(a)*R,y=Math.sin(a)*R;
-    e.animate([{opacity:0,transform:'translate(0,0) scale(.1)'},{opacity:1,transform:`translate(${x}px,${y}px) scale(1.05) rotate(${j%2?15:-15}deg)`,offset:.45},{opacity:1,transform:`translate(${x}px,${y}px) scale(1) rotate(0)`,offset:.65},{opacity:0,transform:'translate(0,0) scale(.1)'}],{duration:950,delay:t,fill:'both',easing:'cubic-bezier(.3,1.2,.5,1)'});});
-  logo.animate([{transform:'scale(.82)'},{transform:'scale(1.08)',offset:.22},{transform:'scale(1.08)',offset:.32},{transform:'scale(1.38)',offset:.42},{transform:'scale(.95)',offset:.56},{transform:'scale(1)',offset:.68},{transform:'scale(1)'}],{duration:1300,delay:t,fill:'forwards',easing:'ease-out'});
+    e.animate([{opacity:0,transform:'translate(0,0) scale(.1)'},{opacity:1,transform:`translate(${x}px,${y}px) scale(1.05) rotate(${j%2?15:-15}deg)`,offset:.45},{opacity:1,transform:`translate(${x}px,${y}px) scale(1) rotate(0)`,offset:.65},{opacity:0,transform:'translate(0,0) scale(.1)'}],{duration:Math.round(950*K),delay:t,fill:'both',easing:'cubic-bezier(.3,1.2,.5,1)'});});
+  logo.animate([{transform:'scale(.82)'},{transform:'scale(1.08)',offset:.22},{transform:'scale(1.08)',offset:.32},{transform:'scale(1.38)',offset:.42},{transform:'scale(.95)',offset:.56},{transform:'scale(1)',offset:.68},{transform:'scale(1)'}],{duration:Math.round(1300*K),delay:t,fill:'forwards',easing:'ease-out'});
   for(let k=0;k<16;k++){const p=document.createElement('i');p.className='sp53';st.appendChild(p);const a=Math.random()*Math.PI*2,r=60+Math.random()*90;
-    p.animate([{opacity:0,transform:'translate(0,0) scale(.3)'},{opacity:1,offset:.3},{opacity:0,transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(1)`}],{duration:900,delay:t+520+Math.random()*200,fill:'both'});}
-  name.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:600,delay:t+770,fill:'forwards'});}
-const check=()=>{if(!el.classList.contains('wait'))play();};
-new MutationObserver(check).observe(el,{attributes:true,attributeFilter:['class']});
-setTimeout(check,0);
+    p.animate([{opacity:0,transform:'translate(0,0) scale(.3)'},{opacity:1,offset:.3},{opacity:0,transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(1)`}],{duration:900,delay:t+520*K+Math.random()*200,fill:'both'});}
+  name.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:600,delay:t+770*K,fill:'forwards'});
+  setTimeout(close53,t+Math.round(1300*K)+700);}
+/* no "tap to enter": it plays by itself as soon as the app opens; we decide when it ends */
+let allow=false;const add0=el.classList.add.bind(el.classList);
+el.classList.add=function(...c){if(c.includes('out')&&!allow)return;return add0(...c);};
+el.remove=function(){if(allow)Element.prototype.remove.call(el);};
+function close53(){if(allow)return;allow=true;add0('out');setTimeout(()=>Element.prototype.remove.call(el),500);}
+let auto53=false;el.addEventListener('click',()=>{if(auto53){auto53=false;return;}if(started)close53();},true);
+play();
+/* web: also start the sound (browsers may keep it silent until the first touch) */
+if(!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()))setTimeout(()=>{try{auto53=true;el.dispatchEvent(new MouseEvent('click'));}catch(_){auto53=false;}},0);
 })();
 
 /* ====================== v54: invite a friend — +5 Ruby questions, only when the friend really creates an account ====================== */
