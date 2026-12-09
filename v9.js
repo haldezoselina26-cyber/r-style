@@ -502,7 +502,12 @@ function watchAds(){if(adObs)adObs.disconnect();if(!('IntersectionObserver' in w
 document.addEventListener('click',e=>{if(e.target.closest('[data-adgo]'))openVip('shorts');});
 
 /* ====================== RUBY: short answers, bigger text, modest styles ====================== */
-const RUBY9=RUBY.replace('Keep answers under 110 words, max 1 emoji.','Keep answers SHORT: 2 short sentences, under 40 words, max 1 emoji.')+` You know modest dress codes (Jewish tzniut, Muslim hijab, Christian, Sikh, Hindu and others) and respect them; never guess or mention someone's religion.`;
+const RUBY9=RUBY.replace('Keep answers under 110 words, max 1 emoji.',`Write every answer so it is easy to read on a phone, always in this layout:
+line 1: one short sentence (max 12 words).
+then 2 to 4 short lines, each starting with "• " and ONE fitting emoji, the clothing item in **bold**, e.g. "• 👕 **White tee**, tucked in".
+last line: one short tip starting with "💡".
+Put each line on its own line. No paragraphs, no headings, no other markdown, under 70 words in total.
+If the message is just small talk (hi, thanks), answer in one short friendly sentence only.`)+` You know modest dress codes (Jewish tzniut, Muslim hijab, Christian, Sikh, Hindu and others) and respect them; never guess or mention someone's religion.`;
 const _userCtx=userCtx;
 userCtx=function(){let c=_userCtx();if(S.modest==='always')c+='\nThe user dresses modestly: ONLY suggest covered outfits (long skirts or loose trousers, long sleeves, high neckline; respect headwear).';else if(S.modest==='sometimes')c+='\nThe user sometimes dresses modestly: offer a covered option when relevant.';return c;};
 const MODEST_RX=/(long|maxi|longue|ארוכ|طويل|abaya|hijab|tichel|foulard|scarf|kippa|כיפה|מטפחת|حجاب|skirt|jupe|חצאית|تنورة)/i;

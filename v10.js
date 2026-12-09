@@ -1601,3 +1601,10 @@ const _ov54=openVip;openVip=function(from){
  const b=document.createElement('a');b.href='?red=0';b.textContent='👀 RED · '+({he:'יציאה',fr:'Quitter'}[S.lang]||'Exit')+' ✕';
  b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 4px);z-index:99999;background:#E11D2E;color:#fff;font:700 12px Inter,system-ui;padding:5px 12px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:.92';
  document.body.appendChild(b);})();
+
+/* ====================== v57: Ruby's answers neatly laid out (bullet lines, bold items, tip) ====================== */
+md=function(s){let h=esc(String(s||'')).replace(/\r/g,'');
+  h=h.replace(/^#+\s*/gm,'').replace(/^\s*[-*•]\s+/gm,'• ').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n{3,}/g,'\n\n');
+  return h.split('\n').map(l=>/^• /.test(l)?`<span class="rb57">${l.slice(2)}</span>`:/^💡/.test(l)?`<span class="rt57">${l}</span>`:l).join('\n').replace(/(<\/span>)\n(?=<span class="r[bt]57")/g,'$1');};
+(function(){const c=document.createElement('style');c.textContent=`.rb57{display:block;padding:5px 0 5px 2px;border-top:1px solid rgba(127,127,127,.15)}.rb57:first-of-type{margin-top:6px}
+.rt57{display:block;margin-top:8px;padding:8px 10px;border-radius:12px;background:rgba(225,29,46,.08);font-size:.94em}body.gold .rt57{background:rgba(212,175,55,.12)}`;document.head.appendChild(c);})();
