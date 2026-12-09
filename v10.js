@@ -1570,8 +1570,25 @@ async function share54(){const url=myLink(),text=t('Join me on R-Style ✨ your 
 function card(){const f=S.refFriends||0,b=S.refBonus||0;
   return `<div class="inv54"><b>🎁 ${t('Invite a friend')}</b><small>${t('Each friend who joins R-Style = 5 bonus Ruby questions for you')}</small>
   <div class="row"><span>👭 ${t('{n} friends joined',{n:f})}</span><span>✨ ${t('{b} bonus questions',{b})}</span></div><button id="inv54btn">${t('Share my link')}</button></div>`;}
-const _rm54=renderMe;renderMe=function(){_rm54.apply(this,arguments);const body=$('#meBody');if(!body||body.querySelector('.inv54')||!((S.profile||{}).username))return;
-  const at=body.querySelector('.meStats');at?at.insertAdjacentHTML('afterend',card()):body.insertAdjacentHTML('afterbegin',card());
-  const bt=$('#inv54btn');if(bt)bt.onclick=share54;
-  loadBonus().then(d=>{const c=body.querySelector('.inv54');if(d&&c){c.outerHTML=card();const b2=$('#inv54btn');if(b2)b2.onclick=share54;}});};
+/* shown when Ruby's free questions are used up: invite a friend for 5 more, or go Gold */
+const T2={'No more Ruby questions today':['Plus de questions à Ruby aujourd\'hui','נגמרו השאלות לרובי להיום','انتهت أسئلة روبي لليوم'],
+ 'Want more? Invite a friend. When she joins R-Style, you get 5 more questions.':['Tu en veux plus ? Invite une amie. Quand elle s\'inscrit sur R-Style, tu reçois 5 questions de plus.','רוצה עוד? הזמיני חברה. כשהיא נרשמת לאפליקציה, את מקבלת עוד 5 שאלות.','تريدين المزيد؟ ادعي صديقة. عندما تنضم إلى R-Style تحصلين على 5 أسئلة إضافية.'],
+ 'Or unlimited Ruby with Gold':['Ou Ruby illimitée avec Gold','או רובי בלי הגבלה עם Gold','أو روبي بلا حدود مع Gold'],'Come back tomorrow':['Reviens demain','אפשר לחזור מחר','عودي غدًا']};
+['fr','he','ar'].forEach((c,i)=>{if(window.I18N&&window.I18N[c])for(const k in T2)window.I18N[c][k]=T2[k][i];});
+/* the avatar is gone: fix the Gold card text */
+{const k="7 days free · full avatar, Ruby's week";const v=['7 days free · unlimited Ruby',"7 jours gratuits · Ruby illimitée",'7 ימים בחינם · רובי בלי הגבלה','7 أيام مجانًا · روبي بلا حدود'];
+ if(window.I18N){window.I18N.en=window.I18N.en||{};['en','fr','he','ar'].forEach((c,i)=>{if(window.I18N[c])window.I18N[c][k]=v[i];});}}
+const css2=document.createElement('style');css2.textContent=`.rinv{text-align:center;padding:6px 4px 4px}.rinv .gift{font-size:54px;line-height:1;margin:4px 0 10px;animation:rinvG 1.6s ease-in-out infinite}
+@keyframes rinvG{50%{transform:translateY(-6px) rotate(-6deg)}}.rinv h3{margin:0 0 8px;font-size:21px}.rinv p{color:var(--muted);margin:0 auto 16px;max-width:300px;line-height:1.45;font-size:15px}
+.rinv .pills{display:flex;justify-content:center;gap:8px;margin:0 0 16px;font-size:13px;font-weight:700}.rinv .pills span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.rinv button{display:block;width:100%;border:0;border-radius:16px;padding:15px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;margin-top:10px}
+.rinv .go{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(225,29,46,.3)}.rinv .gold{background:linear-gradient(110deg,#b8892b,#f7dc8a,#c9982f);color:#1a1405}.rinv .later{background:none;color:var(--muted);font-weight:700;font-size:14px}`;document.head.appendChild(css2);
+const _ov54=openVip;openVip=function(from){
+  if(from!=='ruby'||S.vip||!((S.profile||{}).username))return _ov54.apply(this,arguments);
+  const f=S.refFriends||0;
+  openSheet(`<div class="rinv"><div class="gift">🎁</div><h3>${t('No more Ruby questions today')}</h3><p>${t('Want more? Invite a friend. When she joins R-Style, you get 5 more questions.')}</p>
+   <div class="pills"><span>👭 ${t('{n} friends joined',{n:f})}</span></div>
+   <button class="go" id="rinvShare">${t('Share my link')}</button><button class="gold" id="rinvGold">👑 ${t('Or unlimited Ruby with Gold')}</button><button class="later" id="rinvLater">${t('Come back tomorrow')}</button></div>`);
+  $('#rinvShare').onclick=share54;$('#rinvGold').onclick=()=>{closeSheet();setTimeout(()=>_ov54('ruby'),250);};$('#rinvLater').onclick=closeSheet;
+  loadBonus();};
 })();
