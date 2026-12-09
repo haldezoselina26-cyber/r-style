@@ -1669,7 +1669,9 @@ ${R} .planStrip button{background:#fff!important;border:1px solid #f3d6da!import
 ${R} .planStrip button.on,${R} .planStrip button.sel{background:linear-gradient(110deg,#FF4D5E,#B3121F)!important;color:#fff!important;border-color:transparent!important}
 ${R} #nav{background:rgba(255,255,255,.88)!important;border:1px solid rgba(225,29,46,.12)!important;box-shadow:0 10px 28px rgba(179,18,31,.16)!important}
 ${R} #nav button.on{background:linear-gradient(135deg,#FF4D5E,#B3121F)!important;color:#fff!important;opacity:1}
-${R} #nav button.on svg{color:#fff}`;document.head.appendChild(css);
+${R} #nav button.on svg{color:#fff}
+body.gold #home{background:radial-gradient(130% 55% at 85% 0%,rgba(var(--tint,212,175,55),.26),transparent 70%),radial-gradient(90% 45% at 0% 100%,rgba(var(--tint,212,175,55),.10),transparent 70%),#0B0A08;transition:background .6s}
+body.gold #outfits .ocard{box-shadow:0 14px 34px rgba(var(--tint,212,175,55),.14)!important;transition:box-shadow .6s}`;document.head.appendChild(css);
 /* score ring fill */
 function ring(){const sv=$('#home .scoreCard .ring2 svg');if(sv&&!sv.querySelector('#rg60'))sv.insertAdjacentHTML('afterbegin','<defs><linearGradient id="rg60" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4D5E"/><stop offset="1" stop-color="#B3121F"/></linearGradient></defs>');}
 /* outfit color -> background */
