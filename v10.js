@@ -1488,3 +1488,40 @@ renderWardrobe=function(){
   if(!$('#wBody .csort52')){const h=document.createElement('small');h.className='csort52';h.textContent='🎨 '+t('Sorted by color');g.before(h);}
 };
 })();
+
+/* ====================== v53: new opening animation — clothes burst out of the R-Style square together, then BOOM ====================== */
+(function(){const el=document.getElementById('rsIntro');if(!el)return;
+const GOLD=el.classList.contains('gold');
+const css=document.createElement('style');css.textContent=`
+#rsIntro.v53{background:${GOLD?'#0B0A08':'#fff'}}
+#rsIntro.v53 .beam,#rsIntro.v53 .flash,#rsIntro.v53 .wrap,#rsIntro.v53 .tagline,#rsIntro.v53 .gl{display:none!important}
+#rsIntro.v53 .tap{color:${GOLD?'#F3D27A':'#1a1a1a'}}
+#rsIntro .st53{position:absolute;inset:0;pointer-events:none}
+#rsIntro .lg53{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:28px;background:${GOLD?'linear-gradient(135deg,#FFE9A8,#D4AF37 55%,#9C7A1E)':'linear-gradient(135deg,#FF4D5E,#B3121F)'};display:grid;place-items:center;z-index:3;box-shadow:0 0 50px ${GOLD?'rgba(212,175,55,.55)':'rgba(225,29,46,.55)'};transform:scale(.82)}
+#rsIntro .lg53 b{color:${GOLD?'#2a1f08':'#fff'};font:900 76px/1 Inter,Arial,sans-serif;transform:translateX(-4px)}
+#rsIntro .lg53 i{position:absolute;color:${GOLD?'#2a1f08':'#fff'};font-style:normal;font-size:19px;top:14px;right:13px}#rsIntro .lg53 i+i{font-size:12px;top:40px;right:9px;opacity:.8}
+#rsIntro .nm53{position:absolute;left:0;right:0;top:calc(50% + 78px);text-align:center;font:900 26px Inter,Arial,sans-serif;letter-spacing:5px;color:${GOLD?'#F3D27A':'#1a1a1a'};opacity:0;direction:ltr}
+#rsIntro .nm53 em{color:${GOLD?'#D4AF37':'#E11D2E'};font-style:normal}
+#rsIntro .em53{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;font-size:62px;line-height:76px;text-align:center;opacity:0;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+#rsIntro .sp53{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:${GOLD?'#FFE9A8':'#F5B700'};box-shadow:0 0 8px ${GOLD?'#D4AF37':'#FF4D5E'};opacity:0;z-index:4}`;
+document.head.appendChild(css);
+el.classList.add('v53');
+const st=document.createElement('div');st.className='st53';
+st.innerHTML=`<div class="lg53"><b>${GOLD?'G':'R'}</b><i>✦</i><i>✦</i></div><div class="nm53">${GOLD?'GOLD<em>·</em>STYLE':'R<em>-</em>STYLE'}</div>`;
+el.insertBefore(st,el.firstChild);
+const logo=st.querySelector('.lg53'),name=st.querySelector('.nm53');
+const EMO=['👕','👗','👖','👠','👜','🧥','👟','👒'];
+let started=false;
+function play(){if(started)return;started=true;
+  logo.animate([{transform:'scale(.2)',opacity:0},{transform:'scale(.9)',opacity:1,offset:.7},{transform:'scale(.82)',opacity:1}],{duration:600,fill:'forwards',easing:'cubic-bezier(.2,.8,.2,1)'});
+  const t=650,W=Math.min(innerWidth,innerHeight),R0=Math.max(92,W*.24);
+  EMO.forEach((ch,j)=>{const e=document.createElement('div');e.className='em53';e.textContent=ch;st.appendChild(e);const a=(j/8)*Math.PI*2,R=R0+(j%2)*30,x=Math.cos(a)*R,y=Math.sin(a)*R;
+    e.animate([{opacity:0,transform:'translate(0,0) scale(.1)'},{opacity:1,transform:`translate(${x}px,${y}px) scale(1.05) rotate(${j%2?15:-15}deg)`,offset:.45},{opacity:1,transform:`translate(${x}px,${y}px) scale(1) rotate(0)`,offset:.65},{opacity:0,transform:'translate(0,0) scale(.1)'}],{duration:950,delay:t,fill:'both',easing:'cubic-bezier(.3,1.2,.5,1)'});});
+  logo.animate([{transform:'scale(.82)'},{transform:'scale(1.08)',offset:.22},{transform:'scale(1.08)',offset:.32},{transform:'scale(1.38)',offset:.42},{transform:'scale(.95)',offset:.56},{transform:'scale(1)',offset:.68},{transform:'scale(1)'}],{duration:1300,delay:t,fill:'forwards',easing:'ease-out'});
+  for(let k=0;k<16;k++){const p=document.createElement('i');p.className='sp53';st.appendChild(p);const a=Math.random()*Math.PI*2,r=60+Math.random()*90;
+    p.animate([{opacity:0,transform:'translate(0,0) scale(.3)'},{opacity:1,offset:.3},{opacity:0,transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(1)`}],{duration:900,delay:t+520+Math.random()*200,fill:'both'});}
+  name.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:600,delay:t+770,fill:'forwards'});}
+const check=()=>{if(!el.classList.contains('wait'))play();};
+new MutationObserver(check).observe(el,{attributes:true,attributeFilter:['class']});
+setTimeout(check,0);
+})();
