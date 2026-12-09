@@ -7,29 +7,29 @@
 <style>
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;font-family:Inter,-apple-system,"Segoe UI",Heebo,Arial,sans-serif;color:#2a1418;overflow-x:hidden;
- background:radial-gradient(120% 55% at 85% 0%,rgba(255,77,94,.30),transparent 65%),radial-gradient(90% 45% at 0% 100%,rgba(255,77,94,.14),transparent 65%),linear-gradient(180deg,#fff,#fff4f5)}
+body{min-height:100vh;font-family:Inter,-apple-system,"Segoe UI",Heebo,Arial,sans-serif;color:#111114;overflow-x:hidden;
+ background:radial-gradient(120% 50% at 85% 0%,rgba(225,29,46,.16),transparent 65%),radial-gradient(90% 40% at 0% 100%,rgba(225,29,46,.08),transparent 65%),#fff}
 .wrap{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 22px 40px;text-align:center}
-.lang{display:flex;justify-content:center;gap:6px;margin-bottom:8px}.lang button{border:1px solid #f1d2d6;background:#fff;border-radius:999px;padding:5px 11px;font:700 12px inherit;font-family:inherit;color:#8a4a52;cursor:pointer}.lang button.on{background:#E11D2E;color:#fff;border-color:#E11D2E}
+.lang{display:flex;justify-content:center;gap:6px;margin-bottom:8px}.lang button{border:1px solid #e3e3e6;background:#fff;border-radius:999px;padding:5px 11px;font:700 12px inherit;font-family:inherit;color:#44444a;cursor:pointer}.lang button.on{background:#111114;color:#fff;border-color:#111114}
 .stage{position:relative;height:250px;margin:6px 0 4px}
-.lg{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:28px;background:linear-gradient(135deg,#FF4D5E,#B3121F);display:grid;place-items:center;z-index:3;box-shadow:0 0 60px rgba(225,29,46,.45);cursor:pointer}
+.lg{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:28px;background:linear-gradient(135deg,#F0202F,#8E0E19);display:grid;place-items:center;z-index:3;box-shadow:0 0 60px rgba(225,29,46,.45);cursor:pointer}
 .lg b{color:#fff;font:900 76px/1 Inter,Arial,sans-serif;transform:translateX(-4px)}
 .em{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;opacity:0;z-index:2;filter:drop-shadow(0 5px 7px rgba(0,0,0,.14))}.em svg{width:100%;height:100%}
 h1{font-size:clamp(30px,8vw,40px);line-height:1.08;font-weight:900;letter-spacing:-.5px;text-wrap:balance}h1 em{font-style:normal;color:#E11D2E}
-.sub{color:#7a5a60;font-size:17px;line-height:1.5;margin:12px auto 22px;max-width:380px}
+.sub{color:#55555c;font-size:17px;line-height:1.5;margin:12px auto 22px;max-width:380px}
 .feat{display:grid;gap:10px;margin:0 0 24px;text-align:start}
-.feat div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.8);border:1px solid rgba(225,29,46,.12);border-radius:18px;padding:12px 14px;box-shadow:0 8px 20px rgba(179,18,31,.07)}
-.feat i{flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#FF4D5E,#B3121F);display:grid;place-items:center}.feat i svg{width:22px;height:22px}
-.feat b{display:block;font-size:15px}.feat small{color:#8a6a70;font-size:13px}
-form{display:flex;gap:8px;background:#fff;border:1px solid #f1d2d6;border-radius:999px;padding:6px;box-shadow:0 12px 30px rgba(179,18,31,.12)}
-input{flex:1;min-width:0;border:0;outline:0;font:16px inherit;font-family:inherit;padding:0 14px;background:transparent;color:#2a1418}
-form button{border:0;border-radius:999px;padding:14px 20px;font:800 15px inherit;font-family:inherit;color:#fff;background:linear-gradient(110deg,#FF4D5E,#B3121F);cursor:pointer;white-space:nowrap}
+.feat div{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #ececef;border-radius:18px;padding:12px 14px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.feat i{flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#F0202F,#8E0E19);display:grid;place-items:center}.feat i svg{width:22px;height:22px}
+.feat b{display:block;font-size:15px}.feat small{color:#6e6e76;font-size:13px}
+form{display:flex;gap:8px;background:#fff;border:1px solid #e3e3e6;border-radius:999px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+input{flex:1;min-width:0;border:0;outline:0;font:16px inherit;font-family:inherit;padding:0 14px;background:transparent;color:#111114}
+form button{border:0;border-radius:999px;padding:14px 20px;font:800 15px inherit;font-family:inherit;color:#fff;background:linear-gradient(110deg,#F0202F,#8E0E19);cursor:pointer;white-space:nowrap}
 form button:disabled{opacity:.6}
 .msg{min-height:22px;margin-top:12px;font-weight:700;font-size:15px}.msg.ok{color:#1d8a52}.msg.err{color:#c01428}
-.count{margin-top:6px;color:#8a6a70;font-size:14px}.count b{color:#E11D2E}
-.done{display:none;background:#fff;border-radius:22px;padding:22px;box-shadow:0 12px 30px rgba(179,18,31,.12)}.done.on{display:block}.done h2{font-size:22px;margin-bottom:6px}.done p{color:#7a5a60}
-.share{margin-top:14px;border:1px solid #f1d2d6;background:#fff;border-radius:999px;padding:11px 18px;font:700 14px inherit;font-family:inherit;color:#B3121F;cursor:pointer}
-.legal{margin-top:26px;color:#a08a8e;font-size:12px;line-height:1.5}.legal a{color:#a08a8e}
+.count{margin-top:6px;color:#6e6e76;font-size:14px}.count b{color:#E11D2E}
+.done{display:none;background:#fff;border-radius:22px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.08)}.done.on{display:block}.done h2{font-size:22px;margin-bottom:6px}.done p{color:#55555c}
+.share{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;border:0;background:#111114;border-radius:999px;padding:14px 22px;font:800 15px inherit;font-family:inherit;color:#fff;cursor:pointer}.share svg{width:18px;height:18px}
+.legal{margin-top:26px;color:#8a8a92;font-size:12px;line-height:1.5}.legal a{color:#55555c}
 [dir=rtl] .feat{text-align:right}
 </style></head><body><div class="wrap" id="app">
 <div class="lang" id="lang"></div>
@@ -37,14 +37,15 @@ form button:disabled{opacity:.6}
 <h1 id="h1"></h1><p class="sub" id="sub"></p>
 <div class="feat" id="feat"></div>
 <form id="f" novalidate><input id="email" type="email" inputmode="email" autocomplete="email" required><button id="go" type="submit"></button></form>
-<div class="done" id="done"><h2 id="dT"></h2><p id="dP"></p><button class="share" id="share" type="button"></button></div>
+<div class="done" id="done"><h2 id="dT"></h2><p id="dP"></p></div>
 <div class="msg" id="msg"></div><div class="count" id="count"></div>
+<button class="share" id="share" type="button"></button>
 <p class="legal" id="legal"></p>
 </div>
 <script>
 /* R-Style clean clothes: simple smooth silhouettes, all in the brand red */
 window.RS_CLOTHES=(function(){
-const G='<defs><linearGradient id="rsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A6A"/><stop offset="1" stop-color="#C0142A"/></linearGradient></defs>';
+const G='<defs><linearGradient id="rsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3344"/><stop offset="1" stop-color="#A50E1C"/></linearGradient></defs>';
 const L='stroke="#fff" stroke-opacity=".55" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
 const w=b=>`<svg viewBox="0 0 100 100">${G}${b}</svg>`;
 return [
@@ -53,7 +54,7 @@ w(`<path d="M40 8q2 8 10 8t10-8l3 18q-2 6-6 8l18 46q2 6-4 8H29q-6-2-4-8l18-46q-4
 w(`<path d="M30 8h40q4 0 4 4l4 76q0 4-4 4H60q-4 0-4-4L50 38l-6 50q0 4-4 4H26q-4 0-4-4l4-76q0-4 4-4z" fill="url(#rsg)"/><path d="M28 16h44M50 16v20" ${L}/>`),
 w(`<path d="M30 22q20-6 40 0l14 56q1 6-5 7-29 6-58 0-6-1-5-7z" fill="url(#rsg)"/><path d="M30 30q20-6 40 0M44 34l-4 46M56 34l4 46" ${L}/>`),
 w(`<path d="M90 76q0-8-12-11-16-3-30-14-12-10-22-11-8 0-8 8l2 10 2 30q0 3 3 3t3-3l2-24q14 12 34 18 10 3 20 1 6-1 6-7z" fill="url(#rsg)"/><path d="M40 56q14 10 34 14" ${L}/>`),
-w(`<path d="M32 40q0-20 18-20t18 20" stroke="#C0142A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M18 40h64q5 0 4 6l-6 34q-1 6-7 6H27q-6 0-7-6l-6-34q-1-6 4-6z" fill="url(#rsg)"/><path d="M24 52q26 8 52 0" ${L}/><circle cx="50" cy="56" r="3" fill="#fff" fill-opacity=".85"/>`),
+w(`<path d="M32 40q0-20 18-20t18 20" stroke="#A50E1C" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M18 40h64q5 0 4 6l-6 34q-1 6-7 6H27q-6 0-7-6l-6-34q-1-6 4-6z" fill="url(#rsg)"/><path d="M24 52q26 8 52 0" ${L}/><circle cx="50" cy="56" r="3" fill="#fff" fill-opacity=".85"/>`),
 w(`<path d="M8 66q0-24 14-28 6 8 20 10 20 2 36 10 14 6 14 14v6q0 4-4 4H12q-4 0-4-4z" fill="url(#rsg)"/><path d="M8 74h84" stroke="#fff" stroke-opacity=".9" stroke-width="4"/><path d="M28 46l5 5M35 44l5 5" ${L}/>`),
 w(`<ellipse cx="50" cy="64" rx="42" ry="12" fill="url(#rsg)"/><path d="M28 62q0-30 22-30t22 30" fill="url(#rsg)"/><path d="M29 56q21 8 42 0" ${L}/>`)
 ];})();
@@ -70,23 +71,23 @@ const L={
    ph:'Your email',go:'Join',ok:'You\'re on the list!',pos:'You are number {p}. We will email you the day R-Style launches.',sh:'Share with a friend',bad:'Please check your email address.',fail:'Something went wrong. Try again.',cnt:'<b>{n}</b> already waiting',
    lg:'We only use your email to tell you when R-Style launches. Under 13? Ask a parent first. <a href="privacy.html">Privacy</a>',shareText:'R-Style is coming: your closet + an AI stylist. Join the list!'},
  fr:{h:'Ton armoire,<br><em>stylée par l\'IA</em>',s:'Prends ta tenue en photo dans le miroir, et Ruby, ta styliste IA, te crée 3 looks par jour avec tes propres vêtements.',
-   f:[['hanger','Toute ton armoire dans ton téléphone','Rangée par type et par couleur'],['star','3 looks par jour par Ruby','Avec les vêtements que tu as vraiment'],['play','Shorts et amies','Partage ton look, discute et appelle en vidéo']],
-   ph:'Ton e-mail',go:'Rejoindre',ok:'Tu es sur la liste !',pos:'Tu es la numéro {p}. On t\'écrira le jour du lancement de R-Style.',sh:'Partager à une amie',bad:'Vérifie ton adresse e-mail.',fail:'Un problème est survenu. Réessaie.',cnt:'<b>{n}</b> personnes attendent déjà',
+   f:[['hanger','Toute ton armoire dans ton téléphone','Rangée par type et par couleur'],['star','3 looks par jour par Ruby','Avec les vêtements que tu as vraiment'],['play','Shorts et amis','Partage ton look, discute et appelle en vidéo']],
+   ph:'Ton e-mail',go:'Rejoindre',ok:'Tu es sur la liste !',pos:'Ta place sur la liste : {p}. On t\'écrira le jour du lancement de R-Style.',sh:'Partager avec des amis',bad:'Vérifie ton adresse e-mail.',fail:'Un problème est survenu. Réessaie.',cnt:'<b>{n}</b> personnes attendent déjà',
    lg:'On utilise ton e-mail seulement pour te prévenir du lancement. Moins de 13 ans ? Demande d\'abord à un parent. <a href="privacy.html">Confidentialité</a>',shareText:'R-Style arrive : ton armoire + une styliste IA. Inscris-toi !'},
  he:{h:'הארון שלך,<br><em>בסטייל של AI</em>',s:'מצטלמים במראה, ורובי, הסטייליסטית ה-AI שלך, מכינה לך 3 לוקים כל יום מהבגדים שכבר יש לך.',
-   f:[['hanger','כל הארון שלך בטלפון','מסודר לפי סוג ולפי צבע'],['star','3 לוקים ביום מרובי','מהבגדים שבאמת יש לך'],['play','שורטס וחברות','משתפים לוק, מדברים ועושים שיחות וידאו']],
-   ph:'המייל שלך',go:'להצטרף',ok:'את ברשימה!',pos:'את מספר {p}. נשלח לך מייל ביום שבו R-Style יוצאת.',sh:'לשתף עם חברה',bad:'בדקי את כתובת המייל.',fail:'משהו השתבש. נסי שוב.',cnt:'<b>{n}</b> כבר מחכות',
-   lg:'אנחנו משתמשים במייל רק כדי להודיע לך על ההשקה. מתחת לגיל 13? תשאלי קודם הורה. <a href="privacy.html">פרטיות</a>',shareText:'R-Style מגיעה: הארון שלך + סטייליסטית AI. תצטרפי לרשימה!'},
- ar:{h:'خزانتك،<br><em>بأناقة الذكاء الاصطناعي</em>',s:'التقطي صورة إطلالتك في المرآة، وروبي، منسقة أزيائك الذكية، تصنع لك 3 إطلالات كل يوم من ملابسك.',
-   f:[['hanger','خزانتك كلها في هاتفك','مرتبة حسب النوع واللون'],['star','3 إطلالات يوميًا من روبي','من الملابس التي تملكينها فعلًا'],['play','Shorts وصديقات','شاركي إطلالتك وتحدثي بالفيديو']],
-   ph:'بريدك الإلكتروني',go:'انضمي',ok:'أنتِ في القائمة!',pos:'أنتِ رقم {p}. سنرسل لك بريدًا يوم إطلاق R-Style.',sh:'شاركي مع صديقة',bad:'تحققي من بريدك الإلكتروني.',fail:'حدث خطأ. حاولي مرة أخرى.',cnt:'<b>{n}</b> في الانتظار',
-   lg:'نستخدم بريدك فقط لإخبارك بالإطلاق. أقل من 13 سنة؟ اسألي أحد الوالدين أولًا. <a href="privacy.html">الخصوصية</a>',shareText:'R-Style قادم: خزانتك + منسقة أزياء ذكية. انضمي للقائمة!'}};
+   f:[['hanger','כל הארון שלך בטלפון','מסודר לפי סוג ולפי צבע'],['star','3 לוקים ביום מרובי','מהבגדים שבאמת יש לך'],['play','שורטס וחברים','משתפים לוק, מדברים ועושים שיחות וידאו']],
+   ph:'המייל שלך',go:'להצטרף',ok:'נרשמת לרשימה!',pos:'המספר שלך ברשימה: {p}. נשלח לך מייל ביום שבו R-Style יוצאת.',sh:'לשתף עם חבר או חברה',bad:'כדאי לבדוק את כתובת המייל.',fail:'משהו השתבש. אפשר לנסות שוב.',cnt:'<b>{n}</b> כבר מחכים',
+   lg:'אנחנו משתמשים במייל רק כדי להודיע לך על ההשקה. מתחת לגיל 13? צריך לשאול קודם הורה. <a href="privacy.html">פרטיות</a>',shareText:'R-Style מגיעה: הארון שלך + סטייליסטית AI. אפשר להצטרף לרשימה!'},
+ ar:{h:'خزانتك،<br><em>بأناقة الذكاء الاصطناعي</em>',s:'التقط صورة إطلالتك في المرآة، وروبي، منسقة أزيائك الذكية، تصنع لك 3 إطلالات كل يوم من ملابسك.',
+   f:[['hanger','خزانتك كلها في هاتفك','مرتبة حسب النوع واللون'],['star','3 إطلالات يوميًا من روبي','من الملابس التي تملكها فعلًا'],['play','Shorts وأصدقاء','شارك إطلالتك وتحدث بالفيديو']],
+   ph:'بريدك الإلكتروني',go:'انضم',ok:'تم تسجيلك!',pos:'رقمك في القائمة: {p}. سنرسل لك بريدًا يوم إطلاق R-Style.',sh:'شارك مع صديق',bad:'تحقق من بريدك الإلكتروني.',fail:'حدث خطأ. حاول مرة أخرى.',cnt:'<b>{n}</b> في الانتظار',
+   lg:'نستخدم بريدك فقط لإخبارك بالإطلاق. أقل من 13 سنة؟ اطلب الإذن من أحد الوالدين أولًا. <a href="privacy.html">الخصوصية</a>',shareText:'R-Style قادم: خزانتك + منسقة أزياء ذكية. انضم للقائمة!'}};
 let lang=(new URLSearchParams(location.search).get('lang')||navigator.language||'en').slice(0,2);if(!L[lang])lang='en';
 const $=id=>document.getElementById(id);let total=null;
 function render(){const x=L[lang];document.documentElement.lang=lang;document.documentElement.dir=/^(he|ar)$/.test(lang)?'rtl':'ltr';
  $('lang').innerHTML=Object.keys(L).map(k=>`<button data-l="${k}" class="${k===lang?'on':''}">${{en:'EN',fr:'FR',he:'עב',ar:'ع'}[k]}</button>`).join('');
  $('h1').innerHTML=x.h;$('sub').textContent=x.s;$('feat').innerHTML=x.f.map(([i,b,s])=>`<div><i>${I[i]}</i><span><b>${b}</b><small>${s}</small></span></div>`).join('');
- $('email').placeholder=x.ph;$('go').textContent=x.go;$('dT').textContent=x.ok;$('share').textContent=x.sh;$('legal').innerHTML=x.lg;showCount();}
+ $('email').placeholder=x.ph;$('go').textContent=x.go;$('dT').textContent=x.ok;$('share').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v5h14v-5"/></svg>';$('share').append(x.sh);$('legal').innerHTML=x.lg;showCount();}
 function showCount(){if(total>0)$('count').innerHTML=L[lang].cnt.replace('{n}',total);}
 $('lang').onclick=e=>{const b=e.target.closest('[data-l]');if(b){lang=b.dataset.l;render();}};
 async function rpc(fn,body){const r=await fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});if(!r.ok)throw new Error(r.status);return r.json();}
