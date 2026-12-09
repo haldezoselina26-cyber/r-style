@@ -1802,4 +1802,18 @@ body.gold .planStrip button.on,body.gold .planStrip button.sel,body.gold .planSt
 body.gold .planStrip button.on *,body.gold .planStrip button.sel *{color:#1a1405!important}
 body.gold .planStrip .pmore{color:#E8C25A!important}
 body.gold #home .vhRow span:first-child{color:#F3EAD3!important}
-body.gold #home .trendCard b{color:#F3EAD3!important}body.gold #home .trendCard small{color:#C9B27A!important}`;document.head.appendChild(c);})();
+body.gold #home .trendCard b{color:#F3EAD3!important}
+body.gold #vipHome .wday{background:rgba(255,255,255,.06)!important;border:1px solid rgba(212,175,55,.35)!important;color:#F3EAD3!important}body.gold #vipHome .wday *{color:#F3EAD3!important}body.gold #vipHome .wday small{color:#C9B27A!important}
+body.gold #vipHome .wday.today{background:linear-gradient(110deg,#b8892b,#f7dc8a,#c9982f)!important;border-color:transparent!important}body.gold #vipHome .wday.today,body.gold #vipHome .wday.today *{color:#1a1405!important}
+body.gold #vipHome .vhRow span:first-child{color:#F3EAD3!important}body.gold #home .trendCard small{color:#C9B27A!important}`;document.head.appendChild(c);})();
+
+/* ====================== v66: Gold — automatic fix for any dark text on a dark background on the home screen ====================== */
+(function(){
+const lum=c=>{const m=String(c).match(/[\d.]+/g);if(!m)return 1;const [r,g,b,a]=m.map(Number);if(a===0)return null;return (0.2126*r+0.7152*g+0.0722*b)/255;};
+function bgOf(el){while(el&&el!==document.documentElement){const cs=getComputedStyle(el);const bi=cs.backgroundImage;const l=lum(cs.backgroundColor);if(l!==null&&!/rgba\(\d+,\s*\d+,\s*\d+,\s*0\)/.test(cs.backgroundColor))return l;if(bi&&bi!=='none'&&/gradient/.test(bi)){const m=bi.match(/rgba?\([^)]+\)|#[0-9a-f]{3,8}/i);if(m)return lum(m[0].startsWith('#')?'rgb('+parseInt(m[0].slice(1,3),16)+','+parseInt(m[0].slice(3,5),16)+','+parseInt(m[0].slice(5,7),16)+')':m[0]);}el=el.parentElement;}return lum(getComputedStyle(document.body).backgroundColor)??0;}
+let T=null;function fix(){if(!document.body.classList.contains('gold'))return;const root=$('#home');if(!root)return;
+  root.querySelectorAll('b,small,span,p,h2,h3,h4,div,button,i,strong,em').forEach(el=>{if(!el.childNodes.length)return;const has=[...el.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim());if(!has)return;
+    const cs=getComputedStyle(el);const tl=lum(cs.color);if(tl===null||tl>.45)return;const bl=bgOf(el);if(bl!==null&&bl<.35)el.style.setProperty('color','#F3EAD3','important');});}
+const run=()=>{clearTimeout(T);T=setTimeout(fix,150);};
+new MutationObserver(run).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});run();
+})();
