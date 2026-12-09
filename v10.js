@@ -1741,3 +1741,6 @@ const svg=c=>`<svg viewBox="0 0 100 100"><defs><linearGradient id="cg62" x1="0" 
 const _rw62=renderWardrobe;renderWardrobe=function(){_rw62.apply(this,arguments);
   $$('#wBody .wcube[data-wc]').forEach(b=>{const c=b.dataset.wc;b.querySelectorAll('.mos,.empty').forEach(x=>x.remove());if(!b.querySelector('.ico62'))b.insertAdjacentHTML('afterbegin',`<div class="ico62">${svg(c)}</div>`);});};
 })();
+
+/* ====================== v63: new tutorial videos — one for Red, one for Gold ====================== */
+{const _pg63=playGuide;playGuide=function(src,onEnd){if(/^promo\/tutorial\.mp4/.test(String(src)))src='promo/tutorial-'+(S.vip?'gold':'red')+'.mp4?v=1';return _pg63.call(this,src,onEnd);};}
