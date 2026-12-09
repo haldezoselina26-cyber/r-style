@@ -1764,7 +1764,7 @@ function walk(root){if(root.nodeType===3){clean(root);return;}if(root.nodeType!=
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const list=[];let n;while(n=w.nextNode())list.push(n);list.forEach(clean);
   if(root.querySelectorAll)root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(e=>{['placeholder','title','aria-label'].forEach(a=>{const x=e.getAttribute(a);if(x&&/\p{Extended_Pictographic}/u.test(x))e.setAttribute(a,x.replace(RX,'').trim());});});
   /* avatar leftovers */
-  if(root.querySelectorAll)root.querySelectorAll('[data-pav],[data-sav],#meAvatar,#avShareChip').forEach(e=>e.remove());}
+  if(root.querySelectorAll)root.querySelectorAll('[data-pav],[data-sav],[data-onav],#dayAv,#meAvatar,#avShareChip').forEach(e=>e.remove());}
 new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')clean(m.target);else m.addedNodes.forEach(walk);}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 walk(document.body);
 /* toasts and native alerts too */
