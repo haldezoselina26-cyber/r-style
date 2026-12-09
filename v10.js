@@ -1743,7 +1743,7 @@ const _rw62=renderWardrobe;renderWardrobe=function(){_rw62.apply(this,arguments)
 })();
 
 /* ====================== v63: new tutorial videos — one for Red, one for Gold ====================== */
-{const _pg63=playGuide;playGuide=function(src,onEnd){if(/^promo\/tutorial\.mp4/.test(String(src)))src='promo/tutorial-'+(S.vip?'gold':'red')+'.mp4?v=1';return _pg63.call(this,src,onEnd);};}
+{const _pg63=playGuide;playGuide=function(src,onEnd){if(/^promo\/tutorial\.mp4/.test(String(src)))src='promo/tutorial-'+(S.vip?'gold':'red')+'.mp4?v=2';return _pg63.call(this,src,onEnd);};}
 
 /* ====================== v64: a clean app — no emoji anywhere in the interface, no avatar, video player with hold-to-speed-up and clean arrows ====================== */
 (function(){
