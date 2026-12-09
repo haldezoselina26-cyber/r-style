@@ -1592,3 +1592,11 @@ const _ov54=openVip;openVip=function(from){
   $('#rinvShare').onclick=share54;$('#rinvGold').onclick=()=>{closeSheet();setTimeout(()=>_ov54('ruby'),250);};$('#rinvLater').onclick=closeSheet;
   loadBonus();};
 })();
+
+/* ====================== v56: RED PREVIEW (?red=1) — the creator can look at the free version without losing Gold ====================== */
+(function(){if(!window.RED_PREVIEW)return;
+ try{Object.defineProperty(S,'vip',{get:()=>false,set:()=>{},enumerable:true,configurable:true});S.paid=false;S.trialEnd=0;}catch(_){}
+ try{applyTheme();}catch(_){}
+ const b=document.createElement('a');b.href='?red=0';b.textContent='👀 RED · '+({he:'תצוגה כמו משתמשת חינם · יציאה',fr:'Aperçu version gratuite · Quitter'}[S.lang]||'Free version preview · Exit');
+ b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 4px);z-index:99999;background:#E11D2E;color:#fff;font:700 12px Inter,system-ui;padding:5px 12px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:.92';
+ document.body.appendChild(b);})();
