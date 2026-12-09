@@ -1502,7 +1502,7 @@ const css=document.createElement('style');css.textContent=`
 #rsIntro .lg53 i{position:absolute;color:${GOLD?'#2a1f08':'#fff'};font-style:normal;font-size:19px;top:14px;right:13px}#rsIntro .lg53 i+i{font-size:12px;top:40px;right:9px;opacity:.8}
 #rsIntro .nm53{position:absolute;left:0;right:0;top:calc(50% + 78px);text-align:center;font:900 26px Inter,Arial,sans-serif;letter-spacing:5px;color:${GOLD?'#F3D27A':'#1a1a1a'};opacity:0;direction:ltr}
 #rsIntro .nm53 em{color:${GOLD?'#D4AF37':'#E11D2E'};font-style:normal}
-#rsIntro .em53{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;font-size:62px;line-height:76px;text-align:center;opacity:0;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+#rsIntro .em53{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;opacity:0;z-index:2;filter:drop-shadow(0 5px 7px rgba(0,0,0,.16))}#rsIntro .em53 svg{width:100%;height:100%}
 #rsIntro .sp53{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:${GOLD?'#FFE9A8':'#F5B700'};box-shadow:0 0 8px ${GOLD?'#D4AF37':'#FF4D5E'};opacity:0;z-index:4}`;
 document.head.appendChild(css);
 el.classList.add('v53');
@@ -1510,14 +1510,31 @@ const st=document.createElement('div');st.className='st53';
 st.innerHTML=`<div class="lg53"><b>${GOLD?'G':'R'}</b><i>✦</i><i>✦</i></div><div class="nm53">${GOLD?'GOLD<em>·</em>STYLE':'R<em>-</em>STYLE'}</div>`;
 el.insertBefore(st,el.firstChild);
 const logo=st.querySelector('.lg53'),name=st.querySelector('.nm53');
-const EMO=['👕','👗','👖','👠','👜','🧥','👟','👒'];
+/* R-Style clean clothes: simple smooth silhouettes, all in the brand red */
+window.RS_CLOTHES=(function(){
+const G='<defs><linearGradient id="rsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A6A"/><stop offset="1" stop-color="#C0142A"/></linearGradient></defs>';
+const L='stroke="#fff" stroke-opacity=".55" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const w=b=>`<svg viewBox="0 0 100 100">${G}${b}</svg>`;
+return [
+w(`<path d="M36 14q14 8 28 0l20 10q4 2 3 6l-5 12q-2 3-6 2l-6-2v40q0 6-6 6H36q-6 0-6-6V42l-6 2q-4 1-6-2l-5-12q-1-4 3-6z" fill="url(#rsg)"/><path d="M38 16q12 8 24 0" ${L}/>`),
+w(`<path d="M40 8q2 8 10 8t10-8l3 18q-2 6-6 8l18 46q2 6-4 8H29q-6-2-4-8l18-46q-4-2-6-8z" fill="url(#rsg)"/><path d="M38 34q12 4 24 0" ${L}/>`),
+w(`<path d="M30 8h40q4 0 4 4l4 76q0 4-4 4H60q-4 0-4-4L50 38l-6 50q0 4-4 4H26q-4 0-4-4l4-76q0-4 4-4z" fill="url(#rsg)"/><path d="M28 16h44M50 16v20" ${L}/>`),
+w(`<path d="M30 22q20-6 40 0l14 56q1 6-5 7-29 6-58 0-6-1-5-7z" fill="url(#rsg)"/><path d="M30 30q20-6 40 0M44 34l-4 46M56 34l4 46" ${L}/>`),
+w(`<path d="M90 76q0-8-12-11-16-3-30-14-12-10-22-11-8 0-8 8l2 10 2 30q0 3 3 3t3-3l2-24q14 12 34 18 10 3 20 1 6-1 6-7z" fill="url(#rsg)"/><path d="M40 56q14 10 34 14" ${L}/>`),
+w(`<path d="M32 40q0-20 18-20t18 20" stroke="#C0142A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M18 40h64q5 0 4 6l-6 34q-1 6-7 6H27q-6 0-7-6l-6-34q-1-6 4-6z" fill="url(#rsg)"/><path d="M24 52q26 8 52 0" ${L}/><circle cx="50" cy="56" r="3" fill="#fff" fill-opacity=".85"/>`),
+w(`<path d="M8 66q0-24 14-28 6 8 20 10 20 2 36 10 14 6 14 14v6q0 4-4 4H12q-4 0-4-4z" fill="url(#rsg)"/><path d="M8 74h84" stroke="#fff" stroke-opacity=".9" stroke-width="4"/><path d="M28 46l5 5M35 44l5 5" ${L}/>`),
+w(`<ellipse cx="50" cy="64" rx="42" ry="12" fill="url(#rsg)"/><path d="M28 62q0-30 22-30t22 30" fill="url(#rsg)"/><path d="M29 56q21 8 42 0" ${L}/>`)
+];})();
+const EMO=window.RS_CLOTHES.map(sv=>GOLD?sv.replace(/#FF5A6A/g,'#FFE9A8').replace(/#C0142A/g,'#B8892B'):sv);
 let started=false;
 function play(){if(started)return;started=true;
   const K=1.65;/* slower */
   logo.animate([{transform:'scale(.2)',opacity:0},{transform:'scale(.9)',opacity:1,offset:.7},{transform:'scale(.82)',opacity:1}],{duration:350,fill:'forwards',easing:'cubic-bezier(.2,.8,.2,1)'});
   const t=370,W=Math.min(innerWidth,innerHeight),R0=Math.max(92,W*.24);
-  EMO.forEach((ch,j)=>{const e=document.createElement('div');e.className='em53';e.textContent=ch;st.appendChild(e);const a=(j/8)*Math.PI*2,R=R0+(j%2)*30,x=Math.cos(a)*R,y=Math.sin(a)*R;
-    e.animate([{opacity:0,transform:'translate(0,0) scale(.1)'},{opacity:1,transform:`translate(${x}px,${y}px) scale(1.05) rotate(${j%2?15:-15}deg)`,offset:.45},{opacity:1,transform:`translate(${x}px,${y}px) scale(1) rotate(0)`,offset:.65},{opacity:0,transform:'translate(0,0) scale(.1)'}],{duration:Math.round(950*K),delay:t,fill:'both',easing:'cubic-bezier(.3,1.2,.5,1)'});});
+  const rnd=(a,b)=>a+Math.random()*(b-a),MX=Math.min(innerWidth/2-46,190);
+  EMO.forEach((sv,j)=>{const e=document.createElement('div');e.className='em53';e.innerHTML=sv;st.appendChild(e);
+    const a=(j/8)*Math.PI*2+rnd(-.45,.45),R=rnd(R0*.85,R0*1.5),x=Math.max(-MX,Math.min(MX,Math.cos(a)*R)),y=Math.sin(a)*R*rnd(1,1.5),sc=rnd(.75,1.3),r1=rnd(-40,40),r2=r1*rnd(.4,.8);
+    e.animate([{opacity:0,transform:'translate(0,0) scale(.1) rotate(0)'},{opacity:1,transform:`translate(${x}px,${y}px) scale(${sc*1.05}) rotate(${r1}deg)`,offset:.45},{opacity:1,transform:`translate(${x*1.03}px,${y*1.03}px) scale(${sc}) rotate(${r2}deg)`,offset:.65},{opacity:0,transform:'translate(0,0) scale(.1) rotate(0)'}],{duration:Math.round(950*K),delay:t+rnd(0,60),fill:'both',easing:'cubic-bezier(.3,1.2,.5,1)'});});
   logo.animate([{transform:'scale(.82)'},{transform:'scale(1.08)',offset:.22},{transform:'scale(1.08)',offset:.32},{transform:'scale(1.38)',offset:.42},{transform:'scale(.95)',offset:.56},{transform:'scale(1)',offset:.68},{transform:'scale(1)'}],{duration:Math.round(1300*K),delay:t,fill:'forwards',easing:'ease-out'});
   for(let k=0;k<16;k++){const p=document.createElement('i');p.className='sp53';st.appendChild(p);const a=Math.random()*Math.PI*2,r=60+Math.random()*90;
     p.animate([{opacity:0,transform:'translate(0,0) scale(.3)'},{opacity:1,offset:.3},{opacity:0,transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(1)`}],{duration:900,delay:t+520*K+Math.random()*200,fill:'both'});}
