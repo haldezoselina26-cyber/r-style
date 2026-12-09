@@ -1792,3 +1792,14 @@ const _pg=playGuide;playGuide=function(){const w=_pg.apply(this,arguments);try{
  }catch(_){}return w;};
 })();
 (function(){const T={'Black & gold app, white & gold mode':['Appli noir et or, mode blanc et or','אפליקציה בשחור וזהב, ומצב לבן-זהב','تطبيق بالأسود والذهبي، ووضع أبيض وذهبي']};['fr','he','ar'].forEach((c,i)=>{if(window.I18N&&window.I18N[c])for(const k in T)window.I18N[c][k]=T[k][i];});try{applyLang();}catch(_){}})();
+
+/* ====================== v65: Gold — day chips under the looks readable (light text on dark) ====================== */
+(function(){const c=document.createElement('style');c.textContent=`
+body.gold .planStrip button{background:rgba(255,255,255,.06)!important;border:1px solid rgba(212,175,55,.35)!important;color:#F3EAD3!important}
+body.gold .planStrip button *{color:#F3EAD3!important}
+body.gold .planStrip button i{background:rgba(243,234,211,.35)!important}
+body.gold .planStrip button.on,body.gold .planStrip button.sel,body.gold .planStrip button.td.on{background:linear-gradient(110deg,#b8892b,#f7dc8a,#c9982f)!important;border-color:transparent!important}
+body.gold .planStrip button.on *,body.gold .planStrip button.sel *{color:#1a1405!important}
+body.gold .planStrip .pmore{color:#E8C25A!important}
+body.gold #home .vhRow span:first-child{color:#F3EAD3!important}
+body.gold #home .trendCard b{color:#F3EAD3!important}body.gold #home .trendCard small{color:#C9B27A!important}`;document.head.appendChild(c);})();
